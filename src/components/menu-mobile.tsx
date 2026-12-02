@@ -49,6 +49,7 @@ export function MobileMenu() {
           <nav className="mt-16 flex flex-col" aria-label="Navegação mobile">
             {links.map((link) => (
               <Link
+                draggable={false}
                 key={link.href}
                 href={link.href}
                 aria-current={pathname === link.href ? "page" : undefined}

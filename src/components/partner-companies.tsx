@@ -38,6 +38,7 @@ export default function PartnerCompanies() {
           {companies.map((company) => (
             <li key={company.name}>
               <a
+                draggable={false}
                 href={company.instagram}
                 target="_blank"
                 rel="noopener noreferrer"

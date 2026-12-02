@@ -63,11 +63,11 @@ export default function Button({
   if (href) {
     const props = { className: cls, "data-origin": origin, onClick };
     return /^https?:\/\//.test(href) ? (
-      <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
+      <a draggable={false} href={href} target="_blank" rel="noopener noreferrer" {...props}>
         {children}
       </a>
     ) : (
-      <Link href={href} {...props}>
+      <Link draggable={false} href={href} {...props}>
         {children}
       </Link>
     );

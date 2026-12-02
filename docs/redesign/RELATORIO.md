@@ -11,6 +11,7 @@ Documentos desta pasta:
 | `CLOUDINARY.md` | Como entrar com fotos e vídeos do cliente. |
 | `PENDENCIAS-TEXTO.md` | Todas as ocorrências de "Google / Facebook / Instagram / tráfego" para o cliente confirmar o posicionamento. |
 | `TESTE-EMAIL.md` | Roteiro para testar o envio real de e-mail num deploy de preview. |
+| `SEO-PROXIMOS-PASSOS.md` | Verificação de URLs (`main` x `redesign`) e o que depende de conteúdo do cliente para avançar no SEO. |
 
 ## 1. Resumo
 
@@ -53,6 +54,7 @@ Para compartilhar com o cliente, enviar a pasta por Drive ou similar. Se alguém
 
 - Removidas imagens sem uso: `banner-our-story` (1,1 MB), `banner-our-approach` (612 KB), `team` (455 KB), `banner-hero` (360 KB), `banner-hero-bkp.png` (1,3 MB), `logo-vertical.png` e a imagem de mapa de `/contato` (ver 3.2). As imagens grandes não foram "comprimidas" porque deixaram de ser usadas.
 - Dependências removidas: `@heroicons/react`, `react-icons`, `material-symbols`, `framer-motion`, `react-toastify`, `autoprefixer`. Os ícones agora são só `lucide-react`.
+- Dependência adicionada: `@fontsource/manrope`, só para ler o arquivo `.woff` da Manrope ao gerar a imagem OG (o gerador não aceita WOFF2 nem lê a fonte do `next/font`).
 
 ## 3. O que mudou
 
@@ -69,7 +71,7 @@ Para compartilhar com o cliente, enviar a pasta por Drive ou similar. Se alguém
 | 6 | `trackEvent` único; GA4 via `next/script` só após consentimento; eventos `whatsapp_click` (com origem do botão) e `form_submit`; aviso de cookies; formulário sem toast, sem `aria-live` duplicado, com foco no primeiro campo inválido. |
 | 7 | Limpeza de imagens e dependências; teclado, skip link e foco do menu mobile verificados; Lighthouse final. |
 | 8 | Revisões `code-review`, `security-review` e `simplify`; este relatório. |
-| Ajustes pós-aprovação | Modo produção sem placeholders, lista de empresas, mapa removido, e-mail documentado, capturas fora do repositório (itens 3.1 a 3.4). |
+| Ajustes pós-aprovação | Modo produção sem placeholders, lista de empresas, mapa removido, e-mail documentado, capturas fora do repositório (itens 3.1 a 3.4); dissuasão de arrastar mídia, verificação de URLs e imagem OG em Manrope (itens 3.5 e 3.6). |
 
 ### 3.1 Modo produção: placeholders só em dev e preview
 
@@ -99,6 +101,26 @@ Verificado: build com `VERCEL_ENV=production` e com `NODE_ENV=production` sem ma
 ### 3.4 Capturas fora do repositório
 
 Ver "Capturas" na seção 2. **Atenção ao histórico:** os PNGs continuam nos commits anteriores da branch (cerca de 10 MB). Para que **não entrem na história da `main`, faça o merge com squash** (`Squash and merge`). Reescrever o histórico da branch (`filter-repo`) só faz sentido se alguém precisar manter os commits por fase sem os PNGs; não foi feito.
+
+### 3.5 Dissuasão de arrastar mídia
+
+**É apenas dissuasão. Não impede copiar as imagens**: quem quiser pega o arquivo pelo "Salvar imagem como" (o clique direito continua livre, de propósito), pelas ferramentas do navegador, pela aba Rede, por captura de tela ou direto da URL (o Cloudinary entrega as imagens publicamente). Vídeo: `nodownload` só esconde o item do menu do player, e como o site usa um botão próprio de pausa (sem controles nativos), o efeito prático é pequeno. Se a proteção de imagem for um requisito de verdade, o caminho é outro (marca d'água na origem, URLs assinadas/limitadas no Cloudinary), e ainda assim nada impede captura de tela.
+
+O que foi feito:
+
+- Todos os `<img>`/`<Image>` e todos os links (`<a>`/`<Link>`) têm `draggable="false"`; o CSS global tem `-webkit-user-drag: none` em `img` e `a`, e `user-select: none` **somente em `img`**.
+- Os `<video>` têm `controlsList="nodownload"` e `disablePictureInPicture`.
+- **Não** foram bloqueados o clique direito nem a seleção de texto, e **não** se usou `pointer-events: none` em links ou botões.
+- Efeito colateral aceito: os links também deixam de poder ser arrastados para a barra de favoritos ou de abas.
+
+Verificado no navegador (home, contato e depoimentos): 100% das imagens e dos links com `draggable="false"` e `-webkit-user-drag: none`; `user-select: none` só nas imagens (corpo e títulos continuam `auto`); texto selecionável; evento de clique direito **não** cancelado; nenhum link ou botão com `pointer-events: none`. Repetidos e aprovados: teclado (skip link, foco visível em todas as paradas, menu mobile que prende e devolve o foco), links, formulário (erros, foco, envio) e eventos de medição. Lint, build e Lighthouse (6 páginas: 100/100/100/100, LCP 0,8 s).
+
+Não verificado no DOM: os atributos do `<video>`, porque ainda não há vídeo publicável (em produção o slot fica omitido). Estão no código (`video-layer.tsx`) e passam no TypeScript; conferir quando o primeiro vídeo real entrar.
+
+### 3.6 URLs e imagem OG
+
+- **Rotas:** nenhuma página mudou ou sumiu entre `main` e `redesign`, então não há 301 a aplicar. Detalhes (inclusive os arquivos estáticos removidos, que dão 404, e a mudança de canônicas) em `SEO-PROXIMOS-PASSOS.md`.
+- **Imagem OG:** agora usa a **Manrope** (pesos 800 e 500), a mesma fonte dos títulos do site, em vez da fonte padrão do gerador. Texto, logo e cores não mudaram.
 
 ## 4. Pós-deploy (checklist)
 
@@ -143,7 +165,7 @@ Ver "Capturas" na seção 2. **Atenção ao histórico:** os PNGs continuam nos 
 4. **Rate limit do formulário é em memória e por instância.** Na Vercel, com várias instâncias, ele só freia abuso básico, e a chave vem de `x-forwarded-for`. Para proteção real, usar um store compartilhado (Upstash ou KV) ou Turnstile.
 5. **E-mail real e Cloudinary não testados.** O envio pelo Resend foi interceptado nos testes; as URLs do Cloudinary seguem a documentação, e o início da reprodução de vídeo não foi exercitado com vídeo real.
 6. **JSON-LD sem endereço de rua:** o Google não deve tratar o site como negócio local com rich result até haver dados reais. Sem FAQ visível nem avaliações exibidas, não foram marcados `FAQPage` nem `Review`.
-7. **Imagem OG** usa a fonte padrão do gerador (não a Manrope).
+7. **Dissuasão de arrastar não protege as imagens** (ver 3.5), e os atributos do `<video>` ainda não foram conferidos com vídeo real.
 8. **Skills ausentes no ambiente:** `audit-suite`, `ui-design-review`, `seo-audit` e `seo-aeo-geo-ultimate` não estavam instaladas. Seguiram-se os checklists escritos no prompt, e os resultados dessas skills não estão aqui. `frontend-design` foi usada na Fase 2.
 9. Páginas de política de privacidade e termos não tiveram o conteúdo revisado, apenas o estilo.
 10. **PNGs no histórico da branch** (cerca de 10 MB): usar merge com squash (ver 3.4).

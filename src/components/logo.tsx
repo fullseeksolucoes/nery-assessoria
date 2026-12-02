@@ -20,11 +20,13 @@ export default function Logo({ size = "md", variant = "normal" }: LogoProps) {
 
   return (
     <Link
+      draggable={false}
       href="/"
       aria-label="Ir para página inicial - Nery Assessoria Marketing"
       className="inline-block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
     >
       <Image
+        draggable={false}
         src={variants[variant]}
         alt="Nery Assessoria Marketing"
         width={sizes[size]}

@@ -39,6 +39,7 @@ export default function Footer() {
               {socials.map(({ href, label, Icon }) => (
                 <li key={href}>
                   <a
+                    draggable={false}
                     className="flex size-11 items-center justify-center rounded-full text-paper/85 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     href={href}
                     target="_blank"
@@ -57,7 +58,7 @@ export default function Footer() {
             <ul className="space-y-3 text-sm">
               {navItems.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className={link}>
+                  <Link draggable={false} href={item.href} className={link}>
                     {item.label}
                   </Link>
                 </li>
@@ -78,13 +79,14 @@ export default function Footer() {
             <p className="mb-5 text-lg font-bold">Contato</p>
             <ul className="space-y-3 text-sm">
               <li>
-                <a className={link} href={`mailto:${EMAIL}`}>
+                <a draggable={false} className={link} href={`mailto:${EMAIL}`}>
                   <Mail className="size-4" aria-hidden="true" />
                   {EMAIL}
                 </a>
               </li>
               <li>
                 <a
+                  draggable={false}
                   className={link}
                   href={WHATSAPP_DEFAULT}
                   data-origin="rodape"
@@ -97,6 +99,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
+                  draggable={false}
                   className={link}
                   href={MAPS_URL}
                   target="_blank"
@@ -115,6 +118,7 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} Nery Assessoria Marketing.
             Desenvolvido por{" "}
             <a
+              draggable={false}
               href="https://www.fullseek.com.br/"
               target="_blank"
               rel="noopener noreferrer"
@@ -124,10 +128,10 @@ export default function Footer() {
             </a>
           </p>
           <nav aria-label="Links legais" className="flex gap-6">
-            <Link href="/politica-de-privacidade" className={link}>
+            <Link draggable={false} href="/politica-de-privacidade" className={link}>
               Política de privacidade
             </Link>
-            <Link href="/termos-de-servico" className={link}>
+            <Link draggable={false} href="/termos-de-servico" className={link}>
               Termos de serviço
             </Link>
             <CookiePreferences className={`${link} cursor-pointer`} />

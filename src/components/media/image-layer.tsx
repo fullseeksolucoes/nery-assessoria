@@ -19,6 +19,7 @@ export default function ImageLayer({
   if (src.startsWith("/") && !srcSet) {
     return (
       <Image
+        draggable={false}
         src={src}
         alt={alt}
         fill
@@ -32,6 +33,7 @@ export default function ImageLayer({
     // URL externa: sem otimização do Next até o host ser definido (ver pendências)
     // eslint-disable-next-line @next/next/no-img-element
     <img
+      draggable={false}
       src={src}
       srcSet={srcSet}
       sizes={srcSet ? sizes : undefined}

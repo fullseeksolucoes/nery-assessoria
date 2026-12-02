@@ -29,6 +29,7 @@ export default function CookieBanner({
           Este site usa cookies de medição (Google Analytics) para entender como
           ele é usado. Eles só são ativados se você aceitar. Saiba mais na{" "}
           <Link
+            draggable={false}
             href="/politica-de-privacidade"
             className="rounded-sm font-semibold text-brand underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >

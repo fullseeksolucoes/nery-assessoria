@@ -240,6 +240,7 @@ export default function ContactForm() {
               <>
                 Ao enviar, você concorda com nossa{" "}
                 <a
+                  draggable={false}
                   href="/politica-de-privacidade"
                   className="rounded-sm font-semibold text-brand underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                   target="_blank"

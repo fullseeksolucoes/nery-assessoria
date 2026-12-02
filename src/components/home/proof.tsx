@@ -28,6 +28,7 @@ export default function Proof() {
               <figcaption className="mt-6 flex items-center gap-3 border-t border-line pt-5">
                 {t.photoAuthorized && (
                   <Image
+                    draggable={false}
                     src={t.photo}
                     alt={`${t.name}, ${t.job} na ${t.entreprise}`}
                     width={40}

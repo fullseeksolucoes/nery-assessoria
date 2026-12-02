@@ -55,6 +55,7 @@ export default function ContactInfo() {
             <li key={label} className="border-t border-line first:border-t-0">
               {href ? (
                 <a
+                  draggable={false}
                   href={href}
                   target={href.startsWith("http") ? "_blank" : undefined}
                   rel={href.startsWith("http") ? "noopener noreferrer" : undefined}

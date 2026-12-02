@@ -23,6 +23,7 @@ export default function TestimonialList() {
               <figcaption className="flex items-start gap-3 md:col-span-4">
                 {t.photoAuthorized && (
                   <Image
+                    draggable={false}
                     src={t.photo}
                     alt={`${t.name}, ${t.job} na ${t.entreprise}`}
                     width={48}

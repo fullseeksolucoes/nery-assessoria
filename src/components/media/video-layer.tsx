@@ -90,6 +90,7 @@ export default function VideoLayer({
     <div ref={wrap} className="absolute inset-0">
       <ImageLayer src={poster} alt="" sizes={sizes} priority={priority} />
       <video
+        controlsList="nodownload" disablePictureInPicture
         ref={ref}
         src={armed ? src : undefined}
         preload="none"

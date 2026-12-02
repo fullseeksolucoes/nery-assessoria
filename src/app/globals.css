@@ -55,6 +55,20 @@ body {
   }
 }
 
+/*
+ * Dissuasão de arrastar mídia (NÃO impede copiar as imagens).
+ * Só imagens e links; o clique direito e a seleção de texto continuam livres,
+ * e não se usa pointer-events: none (links e botões seguem clicáveis e focáveis).
+ */
+img,
+a {
+  -webkit-user-drag: none;
+}
+img {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 ::selection {
   background-color: var(--color-brand);
   color: #ffffff;
