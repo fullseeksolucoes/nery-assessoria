@@ -109,3 +109,33 @@ body {
     animation-delay: calc(var(--enter-i, 0) * 70ms);
   }
 }
+
+/* Revelação ao rolar (ver components/reveal.tsx). Só transform/opacity. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="hidden"]:not([data-stagger]) {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  [data-reveal="shown"]:not([data-stagger]) {
+    transition:
+      opacity var(--duration-enter) var(--ease-out-soft),
+      transform var(--duration-enter) var(--ease-out-soft);
+  }
+
+  [data-reveal][data-stagger] > * {
+    transition:
+      opacity var(--duration-enter) var(--ease-out-soft)
+        calc(var(--i, 0) * 60ms),
+      transform var(--duration-enter) var(--ease-out-soft)
+        calc(var(--i, 0) * 60ms);
+  }
+  [data-reveal="hidden"][data-stagger] > * {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  [data-stagger] > :nth-child(2) { --i: 1; }
+  [data-stagger] > :nth-child(3) { --i: 2; }
+  [data-stagger] > :nth-child(4) { --i: 3; }
+  [data-stagger] > :nth-child(5) { --i: 4; }
+  [data-stagger] > :nth-child(6) { --i: 5; }
+}

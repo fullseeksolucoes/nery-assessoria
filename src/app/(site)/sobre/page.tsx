@@ -1,7 +1,6 @@
 import Beliefs from "@/components/about/beliefs";
 import Button from "@/components/button";
 import ConversionSection from "@/components/conversion-section";
-import MethodSteps from "@/components/home/method-steps";
 import PageHero from "@/components/page-hero";
 import SpaceSection from "@/components/about/space-section";
 import Story from "@/components/about/story";
@@ -33,7 +32,6 @@ export default function AboutPage() {
       </PageHero>
       <Story />
       <Beliefs />
-      <MethodSteps />
       <SpaceSection />
       <ConversionSection />
     </div>

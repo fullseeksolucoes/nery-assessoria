@@ -260,13 +260,6 @@ export default function ContactForm() {
           >
             {status === "loading" ? "Enviando..." : "Enviar mensagem"}
           </Button>
-
-          <p
-            className="mt-4 text-center text-sm text-ink-soft"
-            aria-live="polite"
-          >
-            Entraremos em contato em até 24 horas.
-          </p>
         </form>
       </div>
     </div>

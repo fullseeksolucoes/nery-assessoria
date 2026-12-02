@@ -7,7 +7,7 @@ const delay = (i: number) => ({ "--enter-i": i }) as React.CSSProperties;
 
 export default function Hero() {
   return (
-    <Section tone="deep" size="md" id="inicio" labelledBy="hero-heading">
+    <Section tone="deep" size="md" id="inicio" labelledBy="hero-heading" reveal={false}>
       <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6">
           <h1

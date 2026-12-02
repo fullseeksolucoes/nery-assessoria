@@ -1,4 +1,5 @@
 import Section from "./section";
+import Reveal from "./reveal";
 import ResultStat from "./media/result-stat";
 import { results } from "@/content/results";
 
@@ -11,13 +12,13 @@ export default function ResultsSection() {
       >
         Resultados dos clientes
       </h2>
-      <ul className="mt-10 grid gap-4 sm:grid-cols-3">
+      <Reveal as="ul" stagger className="mt-10 grid gap-4 sm:grid-cols-3">
         {results.map((r) => (
           <li key={r.id}>
             <ResultStat result={r} />
           </li>
         ))}
-      </ul>
+      </Reveal>
     </Section>
   );
 }

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Reveal from "../reveal";
 import Button from "../button";
 import Section from "../section";
 import ResultStat from "../media/result-stat";
@@ -15,7 +16,7 @@ export default function Proof() {
         O que dizem os clientes
       </h2>
 
-      <ul className="mt-10 grid gap-6 md:grid-cols-2">
+      <Reveal as="ul" stagger className="mt-10 grid gap-6 md:grid-cols-2">
         {testimonials.map((t) => (
           <li key={t.name}>
             <figure className="flex h-full flex-col rounded-(--radius-card) border border-line bg-white p-6">
@@ -42,18 +43,18 @@ export default function Proof() {
             </figure>
           </li>
         ))}
-      </ul>
+      </Reveal>
 
       <h3 className="mt-14 font-manrope text-xl font-bold text-ink">
         Resultados
       </h3>
-      <ul className="mt-5 grid gap-4 sm:grid-cols-3">
+      <Reveal as="ul" stagger className="mt-5 grid gap-4 sm:grid-cols-3">
         {results.map((r) => (
           <li key={r.id}>
             <ResultStat result={r} />
           </li>
         ))}
-      </ul>
+      </Reveal>
 
       <div className="mt-8">
         <Button href="/depoimentos" variant="ghost">

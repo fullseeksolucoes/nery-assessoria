@@ -9,7 +9,7 @@ interface PageHeroProps {
 /** Abertura das páginas internas: seção escura, texto à esquerda, um único h1. */
 export default function PageHero({ title, lead, children }: PageHeroProps) {
   return (
-    <Section tone="deep" size="md" labelledBy="page-heading">
+    <Section tone="deep" size="md" labelledBy="page-heading" reveal={false}>
       <h1
         id="page-heading"
         className="max-w-3xl font-manrope text-display font-extrabold"

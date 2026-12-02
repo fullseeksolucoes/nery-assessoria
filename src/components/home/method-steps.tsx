@@ -1,4 +1,5 @@
 import Section from "../section";
+import Reveal from "../reveal";
 import { methodSteps } from "@/content/method";
 
 /** O método é uma sequência real, por isso os passos são numerados. */
@@ -11,7 +12,7 @@ export default function MethodSteps() {
       >
         Como o trabalho acontece
       </h2>
-      <ol className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+      <Reveal as="ol" stagger className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
         {methodSteps.map((step, i) => (
           <li key={step.title} className="border-t-2 border-brand pt-5">
             <p
@@ -27,7 +28,7 @@ export default function MethodSteps() {
             <p className="mt-2 text-ink-soft">{step.description}</p>
           </li>
         ))}
-      </ol>
+      </Reveal>
     </Section>
   );
 }

@@ -30,8 +30,8 @@ export default function ContactPage() {
         <h2 id="contact-heading" className="sr-only">
           Formulário e canais de contato
         </h2>
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:col-span-5">
             <ContactInfo />
           </div>
           <div className="lg:col-span-7">

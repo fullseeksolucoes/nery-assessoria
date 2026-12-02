@@ -1,4 +1,5 @@
 import Container from "./container";
+import Reveal from "./reveal";
 
 type Tone = "paper" | "wash" | "deep" | "white";
 type Size = "sm" | "md" | "lg";
@@ -24,6 +25,8 @@ interface SectionProps {
   id?: string;
   labelledBy?: string;
   className?: string;
+  /** Entrada ao rolar. Desligue nas aberturas (hero), que têm a própria entrada. */
+  reveal?: boolean;
 }
 
 export default function Section({
@@ -33,6 +36,7 @@ export default function Section({
   id,
   labelledBy,
   className = "",
+  reveal = true,
 }: SectionProps) {
   return (
     <section
@@ -40,7 +44,7 @@ export default function Section({
       aria-labelledby={labelledBy}
       className={`${tones[tone]} ${sizes[size]} ${className}`}
     >
-      <Container>{children}</Container>
+      <Container>{reveal ? <Reveal>{children}</Reveal> : children}</Container>
     </section>
   );
 }

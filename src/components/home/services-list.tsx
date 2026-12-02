@@ -1,4 +1,5 @@
 import Button from "../button";
+import Reveal from "../reveal";
 import Section from "../section";
 import { services } from "@/content/services";
 
@@ -37,7 +38,7 @@ export default function ServicesList({
           )}
         </div>
 
-        <ul className="lg:col-span-8">
+        <Reveal as="ul" stagger className="lg:col-span-8">
           {services.map((service) => (
             <li
               key={service.title}
@@ -51,7 +52,7 @@ export default function ServicesList({
               </p>
             </li>
           ))}
-        </ul>
+        </Reveal>
       </div>
     </Section>
   );

@@ -23,8 +23,8 @@ export default function ObrigadoPage() {
           Mensagem enviada com sucesso
         </h1>
         <p className="mt-4 text-lg text-ink-soft">
-          Recebemos seu contato e em breve nossa equipe vai falar com você.
-          Normalmente respondemos em até 24 horas.
+          Recebemos seu contato e nossa equipe vai falar com você em
+          [PLACEHOLDER: prazo real].
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Button href="/">Voltar para o site</Button>

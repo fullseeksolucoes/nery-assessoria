@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Reveal from "./reveal";
 import Section from "./section";
 import { testimonials } from "@/content/testimonials";
 
@@ -9,7 +10,7 @@ export default function TestimonialList() {
       <h2 id="testimonials-heading" className="sr-only">
         Depoimentos
       </h2>
-      <ul>
+      <Reveal as="ul" stagger>
         {testimonials.map((t) => (
           <li
             key={t.name}
@@ -39,7 +40,7 @@ export default function TestimonialList() {
             </figure>
           </li>
         ))}
-      </ul>
+      </Reveal>
     </Section>
   );
 }

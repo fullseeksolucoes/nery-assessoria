@@ -1,4 +1,5 @@
 import { spaceGallery, type MediaItem } from "@/content/media";
+import Reveal from "../reveal";
 import Media from "./media";
 
 export default function SpaceGallery({
@@ -7,7 +8,7 @@ export default function SpaceGallery({
   items?: MediaItem[];
 }) {
   return (
-    <ul className="grid gap-4 sm:grid-cols-3">
+    <Reveal as="ul" stagger className="grid gap-4 sm:grid-cols-3">
       {items.map((item) => (
         <li key={item.id}>
           <figure>
@@ -24,6 +25,6 @@ export default function SpaceGallery({
           </figure>
         </li>
       ))}
-    </ul>
+    </Reveal>
   );
 }

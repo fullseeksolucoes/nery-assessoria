@@ -101,7 +101,7 @@ export default function Button({
       disabled={inactive}
       onClick={onClick}
     >
-      {loading && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
+      {loading && <Loader2 className="size-4 motion-safe:animate-spin" aria-hidden="true" />}
       {children}
     </button>
   );
