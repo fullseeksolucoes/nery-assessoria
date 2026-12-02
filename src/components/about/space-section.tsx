@@ -1,7 +1,10 @@
 import Section from "../section";
 import SpaceGallery from "../media/space-gallery";
+import { spaceGallery, visibleMedia } from "@/content/media";
 
 export default function SpaceSection() {
+  if (visibleMedia(spaceGallery).length === 0) return null;
+
   return (
     <Section id="espaco" labelledBy="space-heading">
       <h2

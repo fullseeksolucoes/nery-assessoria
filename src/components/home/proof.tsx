@@ -3,10 +3,12 @@ import Reveal from "../reveal";
 import Button from "../button";
 import Section from "../section";
 import ResultStat from "../media/result-stat";
-import { results } from "@/content/results";
+import { visibleResults } from "@/content/results";
 import { testimonials } from "@/content/testimonials";
 
 export default function Proof() {
+  const results = visibleResults();
+
   return (
     <Section id="prova" labelledBy="proof-heading">
       <h2
@@ -45,16 +47,20 @@ export default function Proof() {
         ))}
       </Reveal>
 
-      <h3 className="mt-14 font-manrope text-xl font-bold text-ink">
-        Resultados
-      </h3>
-      <Reveal as="ul" stagger className="mt-5 grid gap-4 sm:grid-cols-3">
-        {results.map((r) => (
-          <li key={r.id}>
-            <ResultStat result={r} />
-          </li>
-        ))}
-      </Reveal>
+      {results.length > 0 && (
+        <>
+          <h3 className="mt-14 font-manrope text-xl font-bold text-ink">
+            Resultados
+          </h3>
+          <Reveal as="ul" stagger className="mt-5 grid gap-4 sm:grid-cols-3">
+            {results.map((r) => (
+              <li key={r.id}>
+                <ResultStat result={r} />
+              </li>
+            ))}
+          </Reveal>
+        </>
+      )}
 
       <div className="mt-8">
         <Button href="/depoimentos" variant="ghost">

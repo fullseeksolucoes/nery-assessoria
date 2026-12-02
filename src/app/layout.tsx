@@ -5,6 +5,7 @@ import Analytics from "@/components/analytics";
 import CookieBanner from "@/components/cookie-banner";
 import { pages } from "@/content/seo";
 import { GA_ID } from "@/lib/analytics";
+import { SHOW_PLACEHOLDERS } from "@/lib/env";
 import { siteJsonLd, toJsonLd } from "@/lib/jsonld";
 import { SITE_NAME, SITE_NAME_FULL, SITE_URL } from "@/lib/seo";
 
@@ -75,7 +76,7 @@ export default function RootLayout({
         {children}
         {GA_ID && (
           <>
-            <CookieBanner />
+            <CookieBanner showReviewNote={SHOW_PLACEHOLDERS} />
             <Analytics />
           </>
         )}

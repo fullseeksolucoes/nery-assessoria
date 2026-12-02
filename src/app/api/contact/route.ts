@@ -5,7 +5,6 @@ import { contactSchema } from "@/lib/contact-schema";
 import { escapeHtml } from "@/lib/escape-html";
 import { isRateLimited } from "@/lib/rate-limit";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 const MAX_BODY_BYTES = 10_000;
 
@@ -54,6 +53,16 @@ export async function POST(req: Request) {
     }
 
     const data = contactSchema.parse(body);
+
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
+      console.error("RESEND_API_KEY ausente: e-mail não enviado");
+      return NextResponse.json(
+        { success: false, message: "Erro ao enviar mensagem" },
+        { status: 500 },
+      );
+    }
+    const resend = new Resend(apiKey);
 
     const { error: sendError } = await resend.emails.send({
       from: "Nery Assessoria <naoresponder@neryassessoria.com.br>",

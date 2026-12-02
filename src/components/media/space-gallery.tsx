@@ -1,11 +1,14 @@
-import { spaceGallery } from "@/content/media";
+import { spaceGallery, visibleMedia } from "@/content/media";
 import Reveal from "../reveal";
 import Media from "./media";
 
 export default function SpaceGallery() {
+  const items = visibleMedia(spaceGallery);
+  if (items.length === 0) return null;
+
   return (
     <Reveal as="ul" stagger className="grid gap-4 sm:grid-cols-3">
-      {spaceGallery.map((item) => (
+      {items.map((item) => (
         <li key={item.id}>
           <figure>
             <Media

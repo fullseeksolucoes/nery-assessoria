@@ -1,15 +1,24 @@
 import Button from "../button";
 import Section from "../section";
 import TeamPhoto from "../media/team-photo";
+import { teamPhoto, visibleMedia } from "@/content/media";
 
 export default function Story() {
+  const hasPhoto = visibleMedia([teamPhoto]).length > 0;
+
   return (
     <Section id="historia" labelledBy="story-heading">
-      <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5">
-          <TeamPhoto />
-        </div>
-        <div className="lg:col-span-7">
+      <div
+        className={
+          hasPhoto ? "grid items-center gap-10 lg:grid-cols-12 lg:gap-16" : ""
+        }
+      >
+        {hasPhoto && (
+          <div className="lg:col-span-5">
+            <TeamPhoto />
+          </div>
+        )}
+        <div className={hasPhoto ? "lg:col-span-7" : "max-w-3xl"}>
           <h2
             id="story-heading"
             className="font-manrope text-title font-extrabold text-ink"

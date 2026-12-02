@@ -4,6 +4,7 @@ import {
   type MediaAspect,
   type MediaItem,
 } from "@/content/media";
+import { SHOW_PLACEHOLDERS } from "@/lib/env";
 import ImageLayer from "./image-layer";
 import MediaPlaceholder from "./placeholder";
 import VideoLayer from "./video-layer";
@@ -41,6 +42,7 @@ export default function Media({
   const resolved = resolveMedia(item);
 
   if (!isPublishable(item, resolved)) {
+    if (!SHOW_PLACEHOLDERS) return null;
     return (
       <div className={box}>
         <MediaPlaceholder item={item} onDark={onDark} />

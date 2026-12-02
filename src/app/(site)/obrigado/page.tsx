@@ -1,7 +1,8 @@
 import { CheckCircle2 } from "lucide-react";
 import Button from "@/components/button";
 import Container from "@/components/container";
-import { whatsappUrl } from "@/content/site";
+import { RESPONSE_TIME, whatsappUrl } from "@/content/site";
+import { SHOW_PLACEHOLDERS } from "@/lib/env";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -23,8 +24,9 @@ export default function ObrigadoPage() {
           Mensagem enviada com sucesso
         </h1>
         <p className="mt-4 text-lg text-ink-soft">
-          Recebemos seu contato e nossa equipe vai falar com você em
-          [PLACEHOLDER: prazo real].
+          Recebemos seu contato e nossa equipe vai falar com você{" "}
+          {RESPONSE_TIME ?? (SHOW_PLACEHOLDERS ? "em [PLACEHOLDER: prazo real]" : "em breve")}
+          .
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Button href="/">Voltar para o site</Button>

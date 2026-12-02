@@ -1,8 +1,6 @@
 import ContactForm from "@/components/contact-form";
 import ContactInfo from "@/components/contact-info";
-import ContactMap from "@/components/contact-map";
 import PageHero from "@/components/page-hero";
-import PartnerCompanies from "@/components/partner-companies";
 import Section from "@/components/section";
 import { pages } from "@/content/seo";
 import { pageMetadata } from "@/lib/seo";
@@ -30,8 +28,6 @@ export default function ContactPage() {
           </div>
         </div>
       </Section>
-      <ContactMap />
-      <PartnerCompanies />
     </div>
   );
 }

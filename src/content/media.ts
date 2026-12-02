@@ -1,3 +1,4 @@
+import { SHOW_PLACEHOLDERS } from "@/lib/env";
 import {
   cloudinaryEnabled,
   cloudinaryImage,
@@ -107,4 +108,12 @@ export function isPublishable(
   if (item.showsFaces && !covers(auth.scope, "rosto")) return false;
   if (item.showsLogos && !covers(auth.scope, "logo")) return false;
   return true;
+}
+
+/**
+ * Itens a exibir: em dev/preview, todos (os sem material viram placeholder);
+ * em produção, só os publicáveis. Lista vazia = o bloco deve ser omitido.
+ */
+export function visibleMedia(items: MediaItem[]): MediaItem[] {
+  return SHOW_PLACEHOLDERS ? items : items.filter((i) => isPublishable(i));
 }

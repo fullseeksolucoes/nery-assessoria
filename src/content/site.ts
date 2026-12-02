@@ -21,3 +21,11 @@ export const navItems = [
   { href: "/depoimentos", label: "Depoimentos" },
   { href: "/contato", label: "Contato" },
 ] as const;
+
+/**
+ * Prazo de resposta confirmado pelo cliente, escrito para entrar numa frase,
+ * ex.: "em até 1 dia útil". Enquanto for null, o bloco "O que acontece depois
+ * de enviar" fica oculto em produção e mostra [PLACEHOLDER: prazo real] em
+ * dev/preview. NÃO preencher sem confirmação do cliente.
+ */
+export const RESPONSE_TIME: string | null = null;

@@ -1,4 +1,4 @@
-import { workStrip, type MediaItem } from "@/content/media";
+import { visibleMedia, workStrip, type MediaItem } from "@/content/media";
 import Media from "./media";
 
 /**
@@ -12,6 +12,9 @@ export default function WorkStrip({
   items?: MediaItem[];
   onDark?: boolean;
 }) {
+  const visible = visibleMedia(items);
+  if (visible.length === 0) return null;
+
   return (
     <div
       role="region"
@@ -19,7 +22,7 @@ export default function WorkStrip({
       tabIndex={0}
       className={`scrollbar-none -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-pl-5 px-5 pb-2 focus-visible:outline-2 focus-visible:outline-offset-4 sm:-mx-8 sm:scroll-pl-8 sm:px-8 lg:mx-0 lg:scroll-pl-0 lg:px-0 ${onDark ? "focus-visible:outline-white" : "focus-visible:outline-brand"}`}
     >
-      {items.map((item, i) => (
+      {visible.map((item, i) => (
         <div
           key={item.id}
           className="w-[56vw] max-w-[240px] shrink-0 snap-start overflow-hidden rounded-(--radius-frame) sm:w-[220px]"

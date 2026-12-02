@@ -1,7 +1,10 @@
 import Section from "./section";
 import WorkStrip from "./media/work-strip";
+import { visibleMedia, workStrip } from "@/content/media";
 
 export default function WorkSection({ intro }: { intro?: string }) {
+  if (visibleMedia(workStrip).length === 0) return null;
+
   return (
     <Section tone="white" id="trabalhos" labelledBy="work-heading">
       <h2

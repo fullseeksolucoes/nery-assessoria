@@ -34,7 +34,7 @@ export default function PartnerCompanies() {
         >
           Empresas que confiam em nós
         </h2>
-        <ul className="flex flex-wrap gap-x-8 gap-y-2">
+        <ul className="grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-3">
           {companies.map((company) => (
             <li key={company.name}>
               <a

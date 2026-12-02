@@ -10,7 +10,12 @@ import { setConsent, useConsent } from "@/lib/consent";
  * (NEXT_PUBLIC_GA_MEASUREMENT_ID) e o visitante ainda não escolheu.
  * Aceitar e Recusar têm o mesmo peso visual.
  */
-export default function CookieBanner() {
+export default function CookieBanner({
+  showReviewNote = false,
+}: {
+  /** Mostra o marcador [REVISAR COM JURÍDICO] (dev/preview). */
+  showReviewNote?: boolean;
+}) {
   const consent = useConsent();
   if (!GA_ID || consent !== "unset") return null;
 
@@ -29,7 +34,13 @@ export default function CookieBanner() {
           >
             Política de Privacidade
           </Link>
-          . <strong className="font-bold">[REVISAR COM JURÍDICO]</strong>
+          .
+          {showReviewNote && (
+            <>
+              {" "}
+              <strong className="font-bold">[REVISAR COM JURÍDICO]</strong>
+            </>
+          )}
         </p>
         <div className="flex shrink-0 gap-3">
           <Button

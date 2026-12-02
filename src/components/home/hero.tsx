@@ -1,15 +1,22 @@
 import Button from "../button";
 import Section from "../section";
 import WorkStrip from "../media/work-strip";
+import { visibleMedia, workStrip } from "@/content/media";
 import { WHATSAPP_DEFAULT } from "@/content/site";
 
 const delay = (i: number) => ({ "--enter-i": i }) as React.CSSProperties;
 
 export default function Hero() {
+  const hasStrip = visibleMedia(workStrip).length > 0;
+
   return (
     <Section tone="deep" size="md" id="inicio" labelledBy="hero-heading" reveal={false}>
-      <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-6">
+      <div
+        className={
+          hasStrip ? "grid items-center gap-12 lg:grid-cols-12 lg:gap-10" : ""
+        }
+      >
+        <div className={hasStrip ? "lg:col-span-6" : "max-w-3xl"}>
           <h1
             id="hero-heading"
             className="font-manrope text-display font-extrabold"
@@ -41,9 +48,11 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="enter min-w-0 lg:col-span-6" style={delay(3)}>
-          <WorkStrip onDark />
-        </div>
+        {hasStrip && (
+          <div className="enter min-w-0 lg:col-span-6" style={delay(3)}>
+            <WorkStrip onDark />
+          </div>
+        )}
       </div>
     </Section>
   );

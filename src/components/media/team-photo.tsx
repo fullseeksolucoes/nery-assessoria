@@ -1,8 +1,10 @@
-import { teamPhoto } from "@/content/media";
+import { teamPhoto, visibleMedia } from "@/content/media";
 import Media from "./media";
 
 export default function TeamPhoto() {
-  const item = teamPhoto;
+  const [item] = visibleMedia([teamPhoto]);
+  if (!item) return null;
+
   return (
     <figure>
       <Media

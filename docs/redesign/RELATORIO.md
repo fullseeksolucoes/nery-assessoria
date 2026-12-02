@@ -1,109 +1,157 @@
 # Relatório do redesign: Nery Assessoria Marketing
 
-Branch `redesign` (9 commits a partir de `main`). **Sem merge e sem deploy.** Tudo foi verificado em build de produção local (`pnpm build` + `pnpm start`).
+Branch `redesign` (um commit por fase, mais as correções das revisões e os ajustes pós-aprovação). **Sem merge e sem deploy.** Tudo foi verificado em build de produção local (`pnpm build` + `pnpm start`).
+
+Documentos desta pasta:
+
+| Arquivo | Para quê |
+|---|---|
+| `RELATORIO.md` | Este relatório. |
+| `direcoes.md` | As duas direções criativas, a decisão do híbrido e a Direção B pura como alternativa. |
+| `CLOUDINARY.md` | Como entrar com fotos e vídeos do cliente. |
+| `PENDENCIAS-TEXTO.md` | Todas as ocorrências de "Google / Facebook / Instagram / tráfego" para o cliente confirmar o posicionamento. |
+| `TESTE-EMAIL.md` | Roteiro para testar o envio real de e-mail num deploy de preview. |
 
 ## 1. Resumo
 
 - Site refeito sobre a **Direção A "Pauta"** (claro, tipográfico, roxo exato da marca, Manrope, logo atual) com a **faixa de quadros 9:16 da Direção B** como elemento do hero, sobre `--brand-deep`. A pauta da semana foi descartada. A Direção B pura continua registrada em `direcoes.md` como alternativa.
 - Home e páginas internas usam os mesmos tokens e componentes base. Não há cartões iguais em grade.
-- A mídia do cliente entra por slots tipados (`<Media>`, `<WorkStrip>`, `<TeamPhoto>`, `<SpaceGallery>`) com `alt`, crédito e autorização no dado. Sem isso, o site mostra placeholders marcados.
-- **O site ainda NÃO está pronto para publicar:** há placeholders visíveis de propósito (ver seção 5).
+- A mídia do cliente entra por slots tipados (`<Media>`, `<WorkStrip>`, `<TeamPhoto>`, `<SpaceGallery>`) com `alt`, crédito e autorização no dado.
+- **Placeholders só aparecem em dev e preview.** Em produção, slots sem mídia publicável e blocos `[PLACEHOLDER]` são omitidos (ver seção 3.1). Sem a faixa 9:16, o hero vira texto em largura boa.
+- O site **ainda depende do cliente** para ficar completo (mídia, resultados, prazo, dados da empresa), mas já pode ser visto em produção sem aparência de "em construção".
 
 ## 2. Antes e depois
 
 ### Métricas (Lighthouse mobile, build de produção local, throttling simulado)
 
-| | Antes (só a home foi medida) | Depois |
+| | Antes (só a home foi medida) | Depois (modo produção) |
 |---|---|---|
 | Performance | 81 | **100** em todas as páginas |
 | Acessibilidade | 97 | **100** |
 | Boas práticas | 96 | **100** |
 | SEO | 100 | **100** |
-| LCP | 5,3 s | **0,8 a 0,9 s** |
-| TBT / CLS | 40 ms / 0 | 20 a 50 ms / 0 |
-| JS estático (`.next/static/chunks`) | 1,3 MB | 1,1 MB |
+| LCP | 5,3 s | **0,8 s** |
+| TBT / CLS | 40 ms / 0 | 10 a 30 ms / 0 |
+| JS estático (`.next/static/chunks`) | 1,3 MB | cerca de 1,1 MB |
 
-Páginas medidas no "depois": home, sobre, serviços, depoimentos, contato e política de privacidade.
+Páginas medidas no "depois": home, sobre, serviços, depoimentos, contato e política de privacidade, **em modo produção** (sem placeholders).
 
-**Leitura honesta dos números:** o "depois" foi medido com **placeholders** no lugar das fotos e vídeos. Quando o material real chegar, as métricas vão piorar. O orçamento combinado (capa de vídeo até ~100 KB, fotos até ~200 KB em AVIF/WebP, nenhum vídeo antes de ficar visível, LCP mobile abaixo de 2,5 s) precisa ser medido de novo (ver seção 4).
+**Leitura honesta dos números:** o "depois" foi medido **sem fotos nem vídeos**, porque ainda não há material. Quando o material real chegar, as métricas vão piorar. O orçamento combinado (capa de vídeo até ~100 KB, fotos até ~200 KB em AVIF/WebP, nenhum vídeo antes de ficar visível, LCP mobile abaixo de 2,5 s) precisa ser medido de novo (ver seção 4). Também foi medido em `localhost`, não na Vercel.
 
 A queda de "Boas práticas" de 96 no "antes" era o script do Vercel Speed Insights dando 404 em `localhost`. No "depois" ele só carrega após consentimento.
 
-### Capturas
+### Capturas (não ficam mais no repositório)
 
-- **Antes:** `docs/redesign/antes/` (375/500 px e 1440 px). Limitações: o Chrome headless da época não respeitou 375 px (usei 500 px), a home desktop saiu quase vazia porque as animações antigas ainda não tinham rodado, e só sobre/serviços/depoimentos/contato estão legíveis.
-- **Depois:** `docs/redesign/depois/`, 5 páginas em 375, 768 e 1440 px (`-topo` é o recorte da primeira dobra), com as animações de entrada já executadas.
+As capturas em PNG **não são versionadas** (`docs/redesign/**/*.png` está no `.gitignore`), só os `.md`. Elas continuam no disco local da máquina onde foram geradas:
+
+- **Antes:** `docs/redesign/antes/`. Limitações: o Chrome headless da época não respeitou 375 px (usei 500 px), a home desktop saiu quase vazia porque as animações antigas ainda não tinham rodado, e só sobre/serviços/depoimentos/contato estão legíveis.
+- **Depois:** `docs/redesign/depois/`, 5 páginas em 375, 768 e 1440 px (`-topo` é o recorte da primeira dobra), em modo produção, com as animações de entrada já executadas.
+
+Para compartilhar com o cliente, enviar a pasta por Drive ou similar. Se alguém precisar regerar, as capturas são simples (Chrome headless + `puppeteer-core`, viewport 375/768/1440, esperar ~1,5 s).
 
 ### Peso do repositório e dependências
 
-- Removidas imagens sem uso: `banner-our-story` (1,1 MB), `banner-our-approach` (612 KB), `team` (455 KB), `banner-hero` (360 KB), `banner-hero-bkp.png` (1,3 MB) e `logo-vertical.png`. As quatro imagens grandes não foram "comprimidas" porque deixaram de ser usadas.
+- Removidas imagens sem uso: `banner-our-story` (1,1 MB), `banner-our-approach` (612 KB), `team` (455 KB), `banner-hero` (360 KB), `banner-hero-bkp.png` (1,3 MB), `logo-vertical.png` e a imagem de mapa de `/contato` (ver 3.2). As imagens grandes não foram "comprimidas" porque deixaram de ser usadas.
 - Dependências removidas: `@heroicons/react`, `react-icons`, `material-symbols`, `framer-motion`, `react-toastify`, `autoprefixer`. Os ícones agora são só `lucide-react`.
 
-## 3. O que mudou, por fase
+## 3. O que mudou
+
+### Por fase
 
 | Fase | Resumo |
 |---|---|
 | 0 | Linha de base: build, Lighthouse da home, capturas. |
 | 1 | Canonical e Open Graph por página; `<main>` único; classes inexistentes corrigidas; `tailwind.config.ts` legado removido; `/api/contact` com escape de HTML, limites de tamanho, rate limit e erros genéricos; nav sem `menubar`/`menuitem`, com `aria-current`. |
 | 2 | Duas direções criativas e recomendação (`direcoes.md`). |
-| 3 | Tokens no `@theme`; `Button`, `Container`, `Section`, `Card`, `Tag`; header sólido com um CTA; rodapé AA; home e páginas internas; slots de mídia e placeholders; integração Cloudinary por variável de ambiente; ícones em uma biblioteca. |
+| 3 | Tokens no `@theme`; `Button`, `Container`, `Section`; header sólido com um CTA; rodapé AA; home e páginas internas; slots de mídia e placeholders; integração Cloudinary por variável de ambiente; ícones em uma biblioteca. |
 | 4 | `Reveal` (CSS + `IntersectionObserver`): fade com deslocamento curto, uma vez, com `stagger` discreto; só `transform`/`opacity`; nada anima com `prefers-reduced-motion`; transição de página com blur removida. Verificado no navegador. |
 | 5 | `pageMetadata()` com title, description, canonical, Open Graph e Twitter; imagem OG 1200×630; JSON-LD (Organization, WebSite, ProfessionalService, 6 Service); `robots.ts` (o `robots.txt` da raiz dava 404); sitemap com datas; títulos e descriptions em `src/content/seo.ts`. |
 | 6 | `trackEvent` único; GA4 via `next/script` só após consentimento; eventos `whatsapp_click` (com origem do botão) e `form_submit`; aviso de cookies; formulário sem toast, sem `aria-live` duplicado, com foco no primeiro campo inválido. |
 | 7 | Limpeza de imagens e dependências; teclado, skip link e foco do menu mobile verificados; Lighthouse final. |
 | 8 | Revisões `code-review`, `security-review` e `simplify`; este relatório. |
+| Ajustes pós-aprovação | Modo produção sem placeholders, lista de empresas, mapa removido, e-mail documentado, capturas fora do repositório (itens 3.1 a 3.4). |
 
-Verificações feitas no navegador (com requisições externas e o envio de e-mail interceptados): nenhum pedido externo antes do consentimento; GA4 só após "Aceitar"; `whatsapp_click` com `origin:"hero"`; `form_submit` no envio; "Recusar" não carrega nada e a escolha persiste; foco no primeiro campo inválido; zero `role="alert"` e zero `aria-live` nos campos; skip link leva ao `main`; o menu mobile prende o foco e o devolve ao botão.
+### 3.1 Modo produção: placeholders só em dev e preview
+
+Regra (`src/lib/env.ts`): na Vercel manda `VERCEL_ENV` (`production` esconde; `preview` e `development` mostram), porque previews também rodam com `NODE_ENV=production`. Fora da Vercel vale `NODE_ENV`. `SHOW_PLACEHOLDERS=1` força a exibição (útil para revisar localmente um build de produção).
+
+| Onde | Dev / preview | Produção |
+|---|---|---|
+| Slot de mídia sem arquivo, `alt`, crédito ou autorização (`<Media>`) | Caixa tracejada marcada | Omitido |
+| Hero sem faixa 9:16 | Faixa com placeholders | Texto em coluna de largura boa (sem buraco) |
+| Seção "Equipe" (home), "Onde o trabalho acontece" (Sobre), "Exemplos de trabalho" (Serviços) | Visíveis | Seção inteira omitida se não há mídia; a foto da equipe ausente vira coluna de texto |
+| "Resultados" (home e /depoimentos) | Blocos `[PLACEHOLDER: dado real aqui]` | Omitido até haver valor, fonte e autorização |
+| "O que acontece depois de enviar" (/contato) | `[PLACEHOLDER: prazo real]` | Omitido até `RESPONSE_TIME` (em `src/content/site.ts`) ser preenchido |
+| Frase da página de obrigado | "em [PLACEHOLDER: prazo real]" | "em breve" (ou o prazo, se preenchido) |
+| Marcador `[REVISAR COM JURÍDICO]` do aviso de cookies | Visível | Oculto |
+
+Verificado: build com `VERCEL_ENV=production` e com `NODE_ENV=production` sem marcadores em nenhuma página; build com `VERCEL_ENV=preview` mostra tudo. **Cuidado:** o aviso de cookies só aparece se houver `NEXT_PUBLIC_GA_MEASUREMENT_ID`. Como o marcador jurídico some em produção, **não defina o ID do GA4 em Production antes da revisão jurídica do texto.**
+
+### 3.2 Lista de empresas e mapa
+
+- "Empresas que confiam em nós" passou a uma grade (2 colunas no mobile, 3 no desktop), sem "Vclean" sozinho na segunda linha, e **ficou só na Home** (saiu de /contato).
+- O mapa de /contato era uma ilustração, não um mapa real com endereço público. Foi removido (imagem apagada). "Atendimento" em /contato é só o texto "Atendemos Belo Horizonte e região", sem link.
+
+### 3.3 E-mail
+
+`TESTE-EMAIL.md` descreve como testar o envio real num preview (chave só no ambiente Preview da Vercel, domínio verificado, roteiro de 8 testes). A rota agora cria o cliente do Resend sob demanda: sem `RESEND_API_KEY`, o build e o preview não quebram; a rota responde 500 e registra o motivo.
+
+### 3.4 Capturas fora do repositório
+
+Ver "Capturas" na seção 2. **Atenção ao histórico:** os PNGs continuam nos commits anteriores da branch (cerca de 10 MB). Para que **não entrem na história da `main`, faça o merge com squash** (`Squash and merge`). Reescrever o histórico da branch (`filter-repo`) só faz sentido se alguém precisar manter os commits por fase sem os PNGs; não foi feito.
 
 ## 4. Pós-deploy (checklist)
 
 1. **Validar os dados estruturados** no [Teste de Resultados Ricos do Google](https://search.google.com/test/rich-results) e no [validador do Schema.org](https://validator.schema.org/). Hoje só foi conferido que o JSON é válido; o LocalBusiness ainda não tem endereço (ver seção 5).
 2. **Criar ou verificar o Perfil da Empresa no Google** e alinhar nome, telefone, cidade e área de atendimento com o site.
 3. **Atualizar o `lastModified`** de cada página em `src/content/seo.ts` quando o conteúdo dela mudar (o sitemap lê dali).
-4. Definir `NEXT_PUBLIC_GA_MEASUREMENT_ID` na Vercel, marcar `whatsapp_click` e `form_submit` como eventos-chave no GA4 e conferir o DebugView.
-5. Enviar o sitemap no Search Console.
-6. **Cloudinary:** ao receber o cloud name, testar **um vídeo real** (capa, `preload="none"`, início da reprodução só quando visível) antes de cadastrar o restante. As URLs ainda não foram testadas contra uma conta real (`docs/redesign/CLOUDINARY.md`).
-7. Rodar o Lighthouse mobile de novo com o material real e comparar com o orçamento acima.
+4. **Testar o e-mail real** em preview (`TESTE-EMAIL.md`) e só depois criar `RESEND_API_KEY` em Production.
+5. Definir `NEXT_PUBLIC_GA_MEASUREMENT_ID` na Vercel **depois da revisão jurídica do aviso de cookies**, marcar `whatsapp_click` e `form_submit` como eventos-chave no GA4 e conferir o DebugView.
+6. Enviar o sitemap no Search Console.
+7. **Cloudinary:** ao receber o cloud name, testar **um vídeo real** (capa, `preload="none"`, início da reprodução só quando visível) antes de cadastrar o restante. As URLs ainda não foram testadas contra uma conta real (`CLOUDINARY.md`).
+8. Rodar o Lighthouse mobile de novo com o material real e comparar com o orçamento acima.
 
 ## 5. Pendências do cliente
 
 **Conteúdo**
-- Posts e vídeos verticais (6 a 8, com capa), foto da equipe e 3 fotos do espaço, cada um com crédito e autorização (quem autorizou, data, e se vale para rosto, logo ou ambos).
-- Resultados reais com número, fonte e autorização (hoje, 3 blocos `[PLACEHOLDER: dado real aqui]`).
+- Posts e vídeos verticais (6 a 8, com capa), foto da equipe e 3 fotos do espaço, cada um com crédito e autorização (quem autorizou, data, e se vale para rosto, logo ou ambos). Enquanto não chegam, essas seções ficam ocultas em produção.
+- Resultados reais com número, fonte e autorização.
 - Autorização do uso das fotos do Samuel e do Igor (hoje os depoimentos aparecem sem foto).
-- **Prazo real de resposta** (hoje `[PLACEHOLDER: prazo real]` no Contato e na página de obrigado). O antigo "até 24 horas" foi removido por ser um dado sem confirmação.
+- **Prazo real de resposta**, para preencher `RESPONSE_TIME` em `src/content/site.ts` (por exemplo, "em até 1 dia útil"). O antigo "até 24 horas" foi removido por ser um dado sem confirmação.
 - Autorização para exibir os nomes das empresas parceiras e, se quiserem, seus logos.
+- **Posicionamento do texto** (Google Ads? só Instagram?): ver `PENDENCIAS-TEXTO.md`. Nenhum texto foi alterado por conta própria.
 
 **Dados da empresa**
 - Endereço completo, horário de atendimento, coordenadas e faixa de preço, **somente se existirem e forem reais**, para completar o LocalBusiness. Foram removidos do JSON-LD o horário "Seg–Sex 9h–18h", a faixa "$$" e coordenadas de Sabará, porque não eram verificáveis.
+- Confirmar se o link do Google Maps do rodapé aponta para um endereço público; se não, removê-lo.
 - **Cidade-base:** quando confirmada, trocar o título da home por "Assessoria de Marketing em BH | Nery Assessoria" (`HOME_TITLE_AFTER_CITY_CONFIRMED` em `src/content/seo.ts`; hoje não está em uso).
 
 **Contas e chaves**
 - Conta no Cloudinary e o **cloud name** (público; nenhuma chave de API é necessária).
 - ID de medição do GA4.
+- Domínio verificado e chave do Resend (`TESTE-EMAIL.md`).
 
 **Jurídico**
-- Revisar o texto do aviso de cookies (marcado `[REVISAR COM JURÍDICO]` no próprio aviso).
+- Revisar o texto do aviso de cookies (hoje marcado `[REVISAR COM JURÍDICO]` em dev e preview).
 - Atualizar a Política de Privacidade para citar os cookies de medição (Google Analytics) e o Vercel Speed Insights. O texto legal existente não foi alterado nem reescrito.
 
 ## 6. Riscos conhecidos
 
-1. **Placeholders visíveis em produção.** Se a branch for publicada como está, os visitantes verão caixas tracejadas "Placeholder · 9:16", `[PLACEHOLDER: prazo real]`, `[PLACEHOLDER: dado real aqui]` e `[REVISAR COM JURÍDICO]`. É intencional até o material chegar. **Não publicar sem trocar ou esconder esses itens.**
-2. **Métricas otimistas.** Todo o Lighthouse foi medido com placeholders e em `localhost` (throttling simulado). Os valores de produção vão ser menores.
-3. **Aviso de cookies depende do GA4.** Sem `NEXT_PUBLIC_GA_MEASUREMENT_ID`, o aviso não aparece e nenhum script de terceiros carrega, **inclusive o Speed Insights** (também só carrega após consentimento).
+1. **Páginas mais "magras" até o material chegar.** Em produção, sem mídia, a home perde a faixa 9:16, a seção de equipe e os resultados; Sobre perde a foto e a galeria; Serviços perde "Exemplos de trabalho"; /contato perde o bloco "depois de enviar". O visual fica mais simples (o hero é só texto) mas sem aparência de rascunho. A faixa 9:16, que é o elemento memorável do hero, só aparece com material publicável.
+2. **Métricas otimistas.** O Lighthouse foi medido sem mídia e em `localhost` (throttling simulado). Os valores em produção com material real vão ser menores.
+3. **Aviso de cookies depende do GA4.** Sem `NEXT_PUBLIC_GA_MEASUREMENT_ID`, o aviso não aparece e nenhum script de terceiros carrega, **inclusive o Speed Insights** (também só carrega após consentimento). Como o marcador jurídico fica oculto em produção, defina o ID do GA4 em Production só depois da revisão jurídica.
 4. **Rate limit do formulário é em memória e por instância.** Na Vercel, com várias instâncias, ele só freia abuso básico, e a chave vem de `x-forwarded-for`. Para proteção real, usar um store compartilhado (Upstash ou KV) ou Turnstile.
-5. **Cloudinary não testado** contra conta real (URLs seguem a documentação). O ajuste de início da reprodução de vídeo (corrigido na revisão de código) também não foi exercitado com vídeo real, porque não há vídeo ainda.
+5. **E-mail real e Cloudinary não testados.** O envio pelo Resend foi interceptado nos testes; as URLs do Cloudinary seguem a documentação, e o início da reprodução de vídeo não foi exercitado com vídeo real.
 6. **JSON-LD sem endereço de rua:** o Google não deve tratar o site como negócio local com rich result até haver dados reais. Sem FAQ visível nem avaliações exibidas, não foram marcados `FAQPage` nem `Review`.
 7. **Imagem OG** usa a fonte padrão do gerador (não a Manrope).
-8. **Tokens legados** (`--color-primary`, `--color-accent`, `--color-background`, `--color-foreground`, `--color-muted`) continuam como aliases, porque páginas legais e o formulário ainda os usam. Dá para migrar depois.
-9. **Skills ausentes no ambiente:** `audit-suite`, `ui-design-review`, `seo-audit` e `seo-aeo-geo-ultimate` não estavam instaladas. Seguiram-se os checklists escritos no prompt, e os resultados dessas skills não estão aqui. `frontend-design` foi usada na Fase 2.
-10. **Peso do repositório:** as capturas em `docs/redesign` somam cerca de 10 MB. Se incomodar, mover para fora do repositório antes do merge.
-11. Páginas de política de privacidade e termos não tiveram o conteúdo revisado, apenas o estilo.
+8. **Skills ausentes no ambiente:** `audit-suite`, `ui-design-review`, `seo-audit` e `seo-aeo-geo-ultimate` não estavam instaladas. Seguiram-se os checklists escritos no prompt, e os resultados dessas skills não estão aqui. `frontend-design` foi usada na Fase 2.
+9. Páginas de política de privacidade e termos não tiveram o conteúdo revisado, apenas o estilo.
+10. **PNGs no histórico da branch** (cerca de 10 MB): usar merge com squash (ver 3.4).
 
 ## 7. Revisões finais
 
-- **`code-review` (nível high, `main...redesign`):** 10 achados. **Corrigidos** (commit `9e96aa2`): escape do JSON-LD que não escapava (`"<"` virava `<`; agora é `"\\u003c"`, comprovado com teste); `/api/contact` ignorava o `{ error }` devolvido pelo Resend (lead perdido em silêncio) e quebrava com corpo JSON que não é objeto; `/obrigado` estava em `disallow` e em `noindex` ao mesmo tempo (agora só `noindex`); vídeo não tocava na primeira vez que ficava visível; "falta arquivo" ignorava a URL resolvida do Cloudinary; retirar o consentimento não apagava os cookies `_ga`. **Não alterados:** os placeholders visíveis (são intencionais, ver risco 1), o rate limit por `x-forwarded-for` (risco 4) e o peso das capturas (risco 10).
-- **`security-review`:** nenhuma vulnerabilidade com confiança alta. Conferidos: escape do HTML do e-mail, `replyTo` validado pelo zod, JSON-LD, script inline do GA4 (ID validado por regex), `localStorage` do consentimento, URLs de mídia, caminho do OG e ausência de chaves no repositório. O achado do escape do JSON-LD veio da revisão de código, não da de segurança, e já foi corrigido.
+- **`code-review` (nível high, `main...redesign`):** 10 achados. **Corrigidos:** escape do JSON-LD que não escapava (a barra invertida tinha se perdido; agora o `<` vira `<`, comprovado com teste); `/api/contact` ignorava o `{ error }` devolvido pelo Resend (lead perdido em silêncio) e quebrava com corpo JSON que não é objeto; `/obrigado` estava em `disallow` e em `noindex` ao mesmo tempo (agora só `noindex`); vídeo não tocava na primeira vez que ficava visível; "falta arquivo" ignorava a URL resolvida do Cloudinary; retirar o consentimento não apagava os cookies `_ga`. **Não alterados:** o rate limit por `x-forwarded-for` (risco 4). Os placeholders visíveis em produção, apontados na época, foram tratados depois (seção 3.1).
+- **`security-review`:** nenhuma vulnerabilidade com confiança alta. Conferidos: escape do HTML do e-mail, `replyTo` validado pelo zod, JSON-LD, script inline do GA4 (ID validado por regex), `localStorage` do consentimento, URLs de mídia, caminho do OG e ausência de chaves no repositório.
 - **`simplify`:** 4 agentes (reuso, simplificação, eficiência, altitude). Aplicado e verificado de novo; ver seção 8.
 
 ## 8. Simplificação
@@ -122,14 +170,13 @@ Verificações feitas no navegador (com requisições externas e o envio de e-ma
 - `HOME_TITLE_AFTER_CITY_CONFIRMED` em `src/content/seo.ts`: o agente o apontou como constante sem uso, mas ela é intencional (título pronto para trocar quando a cidade-base for confirmada).
 - Geração do OG em `readFile`: a rota é estática (gerada no build), então o custo não ocorre em runtime.
 
-Depois da simplificação foram repetidos: lint, build, os testes de consentimento/eventos/formulário, os testes de teclado e o Lighthouse (home e contato: 100/100/100/100). O JS estático ficou em 1,1 MB.
-
 ## 9. Como rodar
 
 ```bash
 pnpm install
-pnpm dev            # desenvolvimento
-pnpm build && pnpm start
+pnpm dev                    # desenvolvimento (placeholders visíveis)
+pnpm build && pnpm start    # build de produção (placeholders ocultos)
+SHOW_PLACEHOLDERS=1 pnpm build && pnpm start   # build de produção com placeholders visíveis
 ```
 
-Variáveis em `.env.example`: `RESEND_API_KEY`, `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `NEXT_PUBLIC_GA_MEASUREMENT_ID` (todas opcionais para rodar localmente; sem a primeira, o formulário não envia e-mail).
+Variáveis em `.env.example`: `RESEND_API_KEY`, `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `NEXT_PUBLIC_GA_MEASUREMENT_ID` (todas opcionais para rodar localmente; sem a primeira, o formulário não envia e-mail) e `SHOW_PLACEHOLDERS`.
