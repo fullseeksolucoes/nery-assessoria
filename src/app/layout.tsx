@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Manrope, Inter } from "next/font/google";
 import "./globals.css";
 import { ToastContainer } from "react-toastify";
+import { siteJsonLd, toJsonLd } from "@/lib/jsonld";
+import { SITE_NAME, SITE_NAME_FULL, SITE_URL } from "@/lib/seo";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -17,25 +19,25 @@ const inter = Inter({
   display: "swap",
 });
 
-const baseUrl = "https://www.neryassessoria.com.br";
-
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: "#2b1b4d",
 };
 
+// Cada página define title, description, canonical e Open Graph via
+// pageMetadata() (src/lib/seo.ts). A imagem OG vem de app/opengraph-image.tsx.
 export const metadata: Metadata = {
-  metadataBase: new URL(baseUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Nery Assessoria Marketing | Gestão de Instagram para Empresas",
-    template: "%s | Nery Assessoria Marketing",
+    default: `${SITE_NAME_FULL} | Gestão de Instagram em BH`,
+    template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Assessoria de marketing focada em gestão completa do Instagram. Conteúdo estratégico, gravações profissionais e tráfego pago para empresas que buscam crescimento real.",
-  authors: [{ name: "Nery Assessoria Marketing" }],
-  creator: "Nery Assessoria Marketing",
-  publisher: "Nery Assessoria Marketing",
+    "Gravação, edição, postagens e tráfego pago em um só lugar. Marketing completo para empresas de Belo Horizonte e região.",
+  authors: [{ name: SITE_NAME_FULL }],
+  creator: SITE_NAME_FULL,
+  publisher: SITE_NAME_FULL,
   robots: {
     index: true,
     follow: true,
@@ -51,108 +53,7 @@ export const metadata: Metadata = {
     icon: "/favicon.ico",
     apple: "/favicon.ico",
   },
-  openGraph: {
-    type: "website",
-    locale: "pt_BR",
-    url: baseUrl,
-    siteName: "Nery Assessoria Marketing",
-    title: "Nery Assessoria Marketing | Gestão de Instagram para Empresas",
-    description:
-      "Assessoria de marketing focada em gestão completa do Instagram. Conteúdo estratégico, gravações profissionais e tráfego pago para empresas.",
-    images: [
-      {
-        url: "/logo/logo-horizontal.png",
-        width: 1200,
-        height: 630,
-        alt: "Nery Assessoria Marketing",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Nery Assessoria Marketing | Gestão de Instagram para Empresas",
-    description:
-      "Assessoria de marketing focada em gestão completa do Instagram. Conteúdo estratégico, gravações profissionais e tráfego pago.",
-    images: ["/logo/logo-horizontal.png"],
-  },
   category: "Marketing",
-};
-
-// Schema.org JSON-LD para SEO estruturado
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${baseUrl}/#organization`,
-      name: "Nery Assessoria Marketing",
-      url: baseUrl,
-      logo: {
-        "@type": "ImageObject",
-        url: `${baseUrl}/logo/logo-horizontal.png`,
-        width: 200,
-        height: 50,
-      },
-      contactPoint: {
-        "@type": "ContactPoint",
-        telephone: "+55-31-99656-9568",
-        contactType: "customer service",
-        availableLanguage: "Portuguese",
-      },
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Belo Horizonte",
-        addressRegion: "MG",
-        addressCountry: "BR",
-      },
-      sameAs: [
-        "https://www.instagram.com/nery.assessoria/",
-        "https://www.facebook.com/share/16cuNUoQcV/",
-      ],
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${baseUrl}/#website`,
-      url: baseUrl,
-      name: "Nery Assessoria Marketing",
-      publisher: {
-        "@id": `${baseUrl}/#organization`,
-      },
-      inLanguage: "pt-BR",
-    },
-    {
-      "@type": "LocalBusiness",
-      "@id": `${baseUrl}/#localbusiness`,
-      name: "Nery Assessoria Marketing",
-      image: `${baseUrl}/logo/logo-horizontal.png`,
-      url: baseUrl,
-      telephone: "+55-31-99656-9568",
-      email: "contato@neryassessoria.com.br",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Belo Horizonte",
-        addressRegion: "MG",
-        addressCountry: "BR",
-      },
-      priceRange: "$$",
-      openingHours: "Mo-Fr 09:00-18:00",
-      areaServed: {
-        "@type": "GeoCircle",
-        geoMidpoint: {
-          "@type": "GeoCoordinates",
-          latitude: -19.8856,
-          longitude: -43.8074,
-        },
-        geoRadius: "100000",
-      },
-      serviceType: [
-        "Gestão de Instagram",
-        "Marketing Digital",
-        "Criação de Conteúdo",
-        "Tráfego Pago",
-      ],
-    },
-  ],
 };
 
 export default function RootLayout({
@@ -165,7 +66,7 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: toJsonLd(siteJsonLd) }}
         />
       </head>
       <body className={`${manrope.variable} ${inter.variable} antialiased`}>

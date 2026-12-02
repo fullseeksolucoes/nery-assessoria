@@ -4,20 +4,15 @@ import ConversionSection from "@/components/conversion-section";
 import PageHero from "@/components/page-hero";
 import SpaceSection from "@/components/about/space-section";
 import Story from "@/components/about/story";
+import { pageMetadata } from "@/lib/seo";
 import { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Sobre a Nery Assessoria",
+export const metadata: Metadata = pageMetadata({
+  path: "/sobre",
+  title: "Sobre a assessoria de marketing",
   description:
-    "Conheça a Nery Assessoria e nossa forma estratégica de ajudar empresas a crescerem no Instagram com consistência e responsabilidade.",
-  alternates: { canonical: "/sobre" },
-  openGraph: {
-    type: "website",
-    url: "/sobre",
-    title: "Sobre a Nery Assessoria | Nery Assessoria Marketing",
-    description: "Conheça a Nery Assessoria e nossa forma estratégica de ajudar empresas a crescerem no Instagram com consistência e responsabilidade.",
-  },
-};
+    "Conheça a Nery Assessoria: nossa história, no que acreditamos e como cuidamos do Instagram de empresas de Belo Horizonte e região.",
+});
 
 export default function AboutPage() {
   return (

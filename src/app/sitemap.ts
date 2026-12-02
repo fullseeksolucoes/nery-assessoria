@@ -1,50 +1,21 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
+
+// Atualize a data de uma página quando o conteúdo dela mudar de verdade.
+// (/obrigado fica de fora de propósito: é noindex.)
+const pages = [
+  { path: "/", lastModified: "2026-12-02" },
+  { path: "/sobre", lastModified: "2026-12-02" },
+  { path: "/servicos", lastModified: "2026-12-02" },
+  { path: "/depoimentos", lastModified: "2026-12-02" },
+  { path: "/contato", lastModified: "2026-12-02" },
+  { path: "/politica-de-privacidade", lastModified: "2026-01-06" },
+  { path: "/termos-de-servico", lastModified: "2026-01-06" },
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://www.neryassessoria.com.br";
-
-  return [
-    {
-        url: `${baseUrl}/`,
-        lastModified: new Date(),
-        changeFrequency: "weekly",
-        priority: 1,
-    },
-    {
-        url: `${baseUrl}/sobre`,
-        lastModified: new Date(),
-        changeFrequency: "monthly",
-        priority: 0.8,
-    },
-    {
-        url: `${baseUrl}/servicos`,
-        lastModified: new Date(),
-        changeFrequency: "monthly",
-        priority: 0.8,
-    },
-    {
-        url: `${baseUrl}/contato`,
-        lastModified: new Date(),
-        changeFrequency: "monthly",
-        priority: 0.7,
-    },
-    {
-        url: `${baseUrl}/depoimentos`,
-        lastModified: new Date(),
-        changeFrequency: "monthly",
-        priority: 0.7,
-    },
-    {
-        url: `${baseUrl}/politica-de-privacidade`,
-        lastModified: new Date(),
-        changeFrequency: "yearly",
-        priority: 0.3,
-    },
-    {
-        url: `${baseUrl}/termos-de-servico`,
-        lastModified: new Date(),
-        changeFrequency: "yearly",
-        priority: 0.3,
-    },
-  ];
+  return pages.map(({ path, lastModified }) => ({
+    url: `${SITE_URL}${path === "/" ? "" : path}`,
+    lastModified: new Date(lastModified),
+  }));
 }

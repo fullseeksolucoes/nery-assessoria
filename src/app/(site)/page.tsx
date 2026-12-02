@@ -5,20 +5,16 @@ import PartnerCompanies from "@/components/partner-companies";
 import Proof from "@/components/home/proof";
 import ServicesList from "@/components/home/services-list";
 import TeamSpace from "@/components/home/team-space";
+import { pageMetadata } from "@/lib/seo";
 import { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Assessoria de Marketing para Instagram",
+export const metadata: Metadata = pageMetadata({
+  path: "/",
+  absoluteTitle: "Nery Assessoria Marketing | Gestão de Instagram em BH",
+  title: "Início",
   description:
-    "Gestão completa do Instagram com estratégia, conteúdo profissional e tráfego pago para empresas que buscam resultado real.",
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: "/",
-    title: "Assessoria de Marketing para Instagram | Nery Assessoria Marketing",
-    description: "Gestão completa do Instagram com estratégia, conteúdo profissional e tráfego pago para empresas que buscam resultado real.",
-  },
-};
+    "Gravação, edição, postagens e tráfego pago em um só lugar. Marketing completo para empresas de Belo Horizonte e região.",
+});
 
 export default function HomePage() {
   return (

@@ -1,17 +1,12 @@
+import { pageMetadata } from "@/lib/seo";
 import { Metadata } from "next";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/politica-de-privacidade",
   title: "Política de Privacidade",
   description:
     "Entenda como coletamos, usamos e protegemos seus dados ao utilizar o site da Nery Assessoria.",
-  alternates: { canonical: "/politica-de-privacidade" },
-  openGraph: {
-    type: "website",
-    url: "/politica-de-privacidade",
-    title: "Política de Privacidade | Nery Assessoria Marketing",
-    description: "Entenda como coletamos, usamos e protegemos seus dados ao utilizar o site da Nery Assessoria.",
-  },
-};
+});
 
 export default function PrivacyPolicyPage() {
   return (

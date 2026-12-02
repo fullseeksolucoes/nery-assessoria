@@ -6,8 +6,8 @@ import { services } from "@/content/services";
 interface ServicesListProps {
   title?: string;
   intro?: string;
-  /** Mostra o link para /servicos (use na home). */
-  showLink?: boolean;
+  /** Link abaixo da introdução, com texto âncora descritivo. */
+  link?: { href: string; label: string };
   /** Em páginas com h1 próprio, o título da lista é h2. */
   id?: string;
 }
@@ -15,7 +15,7 @@ interface ServicesListProps {
 export default function ServicesList({
   title = "Tudo o que sua empresa precisa para crescer no Instagram",
   intro = "Não entregamos serviços soltos. Cuidamos de todo o processo, do conteúdo ao tráfego pago.",
-  showLink = true,
+  link = { href: "/servicos", label: "Ver todos os serviços" },
   id = "servicos-lista",
 }: ServicesListProps) {
   return (
@@ -29,10 +29,10 @@ export default function ServicesList({
             {title}
           </h2>
           <p className="mt-5 text-lg text-ink-soft">{intro}</p>
-          {showLink && (
+          {link && (
             <div className="mt-6">
-              <Button href="/servicos" variant="ghost">
-                Ver todos os serviços
+              <Button href={link.href} variant="ghost">
+                {link.label}
               </Button>
             </div>
           )}

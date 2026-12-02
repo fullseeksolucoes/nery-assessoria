@@ -1,3 +1,4 @@
+import Button from "../button";
 import Section from "../section";
 import TeamPhoto from "../media/team-photo";
 
@@ -32,6 +33,11 @@ export default function Story() {
               Nosso objetivo é simples: transformar o Instagram em um canal que
               gere resultado de verdade e valorize a imagem da sua empresa.
             </p>
+          </div>
+          <div className="mt-6">
+            <Button href="/servicos" variant="ghost">
+              Veja os serviços de marketing que oferecemos
+            </Button>
           </div>
         </div>
       </div>

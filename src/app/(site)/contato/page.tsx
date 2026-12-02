@@ -4,20 +4,15 @@ import ContactMap from "@/components/contact-map";
 import PageHero from "@/components/page-hero";
 import PartnerCompanies from "@/components/partner-companies";
 import Section from "@/components/section";
+import { pageMetadata } from "@/lib/seo";
 import { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Contato",
+export const metadata: Metadata = pageMetadata({
+  path: "/contato",
+  title: "Solicite um orçamento de marketing",
   description:
-    "Entre em contato com a Nery Assessoria e entenda como funciona nossa assessoria de marketing para Instagram.",
-  alternates: { canonical: "/contato" },
-  openGraph: {
-    type: "website",
-    url: "/contato",
-    title: "Contato | Nery Assessoria Marketing",
-    description: "Entre em contato com a Nery Assessoria e entenda como funciona nossa assessoria de marketing para Instagram.",
-  },
-};
+    "Peça um orçamento de marketing para a sua empresa. Fale com a Nery Assessoria pelo formulário, por e-mail ou pelo WhatsApp.",
+});
 
 export default function ContactPage() {
   return (

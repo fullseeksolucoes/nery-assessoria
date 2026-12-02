@@ -1,17 +1,12 @@
+import { pageMetadata } from "@/lib/seo";
 import { Metadata } from "next";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/termos-de-servico",
   title: "Termos de Serviço",
   description:
     "Conheça os termos e condições para utilização dos serviços e do site da Nery Assessoria.",
-  alternates: { canonical: "/termos-de-servico" },
-  openGraph: {
-    type: "website",
-    url: "/termos-de-servico",
-    title: "Termos de Serviço | Nery Assessoria Marketing",
-    description: "Conheça os termos e condições para utilização dos serviços e do site da Nery Assessoria.",
-  },
-};
+});
 
 export default function TermsOfServicePage() {
   return (
