@@ -1,8 +1,9 @@
 import ContactForm from "@/components/contact-form";
-import ContactHero from "@/components/contact-hero";
-import ContactCards from "@/components/contact-cards";
+import ContactInfo from "@/components/contact-info";
 import ContactMap from "@/components/contact-map";
+import PageHero from "@/components/page-hero";
 import PartnerCompanies from "@/components/partner-companies";
+import Section from "@/components/section";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -20,23 +21,25 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="grow">
-      {/* Seção principal */}
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 ">
-          {/* Coluna Esquerda: Título & Informações */}
-          <div className="flex flex-col justify-center gap-8">
-            <ContactHero />
-            <ContactCards />
-            <ContactMap />
+    <div>
+      <PageHero
+        title="Fale com a Nery Assessoria"
+        lead="Pronto para elevar seu marketing? Preencha o formulário ou chame no WhatsApp."
+      />
+      <Section id="formulario" labelledBy="contact-heading">
+        <h2 id="contact-heading" className="sr-only">
+          Formulário e canais de contato
+        </h2>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <ContactInfo />
           </div>
-
-          {/* Coluna Direita: Formulário de Contato */}
-          <ContactForm />
+          <div className="lg:col-span-7">
+            <ContactForm />
+          </div>
         </div>
-      </div>
-
-      {/* Seção de Empresas Parceiras */}
+      </Section>
+      <ContactMap />
       <PartnerCompanies />
     </div>
   );

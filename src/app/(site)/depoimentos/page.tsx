@@ -1,7 +1,7 @@
 import ConversionSection from "@/components/conversion-section";
-import Statistics from "@/components/statistics";
-import TestimonialsHero from "@/components/testimonials-hero";
-import TestimonialsSection from "@/components/testimonials-section";
+import PageHero from "@/components/page-hero";
+import ResultsSection from "@/components/results-section";
+import TestimonialList from "@/components/testimonial-list";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -21,9 +21,12 @@ export const metadata: Metadata = {
 export default function DepoimentosPage() {
   return (
     <div>
-      <TestimonialsHero />
-      <Statistics />
-      <TestimonialsSection />
+      <PageHero
+        title="O que nossos clientes dizem"
+        lead="Depoimentos de quem já trabalha com a Nery Assessoria."
+      />
+      <TestimonialList />
+      <ResultsSection />
       <ConversionSection />
     </div>
   );

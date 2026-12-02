@@ -1,3 +1,10 @@
+import {
+  cloudinaryEnabled,
+  cloudinaryImage,
+  cloudinaryPoster,
+  cloudinaryVideo,
+} from "@/lib/cloudinary";
+
 /**
  * Material visual do cliente (fotos, vídeos e posts verticais).
  *
@@ -20,6 +27,11 @@ export type MediaAuthorization = {
 };
 
 export type MediaItem = {
+  /**
+   * Alternativa a src/poster: id público no Cloudinary (ex.: "nery/reel-agropet").
+   * Exige NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME. As URLs saem com f_auto/q_auto.
+   */
+  cloudinary?: { publicId: string };
   id: string;
   kind: "image" | "video";
   aspect: MediaAspect;
@@ -63,10 +75,31 @@ export const spaceGallery: MediaItem[] = [
   { id: "space-3", kind: "image", aspect: "4/3", alt: "", placeholder: "Foto do espaço" },
 ];
 
+/** Resolve as URLs finais (Cloudinary ou src/poster diretos). */
+export function resolveMedia(item: MediaItem): {
+  src?: string;
+  poster?: string;
+  srcSet?: string;
+} {
+  if (item.cloudinary) {
+    if (!cloudinaryEnabled()) return {};
+    const id = item.cloudinary.publicId;
+    if (item.kind === "video") {
+      return {
+        src: cloudinaryVideo(id),
+        poster: item.poster ?? cloudinaryPoster(id, item.aspect),
+      };
+    }
+    return cloudinaryImage(id, item.aspect);
+  }
+  return { src: item.src, poster: item.poster };
+}
+
 /** Um item só vai ao ar se tiver tudo o que a regra exige. */
 export function isPublishable(item: MediaItem): boolean {
-  if (!item.src || !item.alt.trim() || !item.credit || !item.authorization) return false;
-  if (item.kind === "video" && !item.poster) return false;
+  const r = resolveMedia(item);
+  if (!r.src || !item.alt.trim() || !item.credit || !item.authorization) return false;
+  if (item.kind === "video" && !r.poster) return false;
   if (item.showsFaces && !/rosto/.test(item.authorization.scope) && item.authorization.scope !== "geral") return false;
   if (item.showsLogos && !/logo/.test(item.authorization.scope) && item.authorization.scope !== "geral") return false;
   return true;

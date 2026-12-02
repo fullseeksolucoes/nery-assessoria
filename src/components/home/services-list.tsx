@@ -2,26 +2,39 @@ import Button from "../button";
 import Section from "../section";
 import { services } from "@/content/services";
 
-export default function ServicesList() {
+interface ServicesListProps {
+  title?: string;
+  intro?: string;
+  /** Mostra o link para /servicos (use na home). */
+  showLink?: boolean;
+  /** Em páginas com h1 próprio, o título da lista é h2. */
+  id?: string;
+}
+
+export default function ServicesList({
+  title = "Tudo o que sua empresa precisa para crescer no Instagram",
+  intro = "Não entregamos serviços soltos. Cuidamos de todo o processo, do conteúdo ao tráfego pago.",
+  showLink = true,
+  id = "servicos-lista",
+}: ServicesListProps) {
   return (
-    <Section id="servicos-lista" labelledBy="services-heading">
+    <Section id={id} labelledBy="services-heading">
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
           <h2
             id="services-heading"
             className="font-manrope text-title font-extrabold text-ink"
           >
-            Tudo o que sua empresa precisa para crescer no Instagram
+            {title}
           </h2>
-          <p className="mt-5 text-lg text-ink-soft">
-            Não entregamos serviços soltos. Cuidamos de todo o processo, do
-            conteúdo ao tráfego pago.
-          </p>
-          <div className="mt-6">
-            <Button href="/servicos" variant="ghost">
-              Ver todos os serviços
-            </Button>
-          </div>
+          <p className="mt-5 text-lg text-ink-soft">{intro}</p>
+          {showLink && (
+            <div className="mt-6">
+              <Button href="/servicos" variant="ghost">
+                Ver todos os serviços
+              </Button>
+            </div>
+          )}
         </div>
 
         <ul className="lg:col-span-8">

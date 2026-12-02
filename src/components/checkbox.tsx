@@ -1,7 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 type CheckboxProps = {
   checked: boolean;
   onChange: (checked: boolean) => void;
@@ -13,9 +9,9 @@ export function Checkbox({ checked, onChange, label, id }: CheckboxProps) {
   return (
     <label
       htmlFor={id}
-      className="flex items-start gap-3 cursor-pointer select-none group"
+      className="group flex cursor-pointer select-none items-start gap-3"
     >
-      <div className="relative">
+      <span className="relative mt-0.5 shrink-0">
         <input
           id={id}
           type="checkbox"
@@ -24,36 +20,23 @@ export function Checkbox({ checked, onChange, label, id }: CheckboxProps) {
           className="peer sr-only"
           aria-describedby={`${id}-label`}
         />
-
-        <motion.div
-          whileTap={{ scale: 0.85 }}
-          animate={{
-            backgroundColor: checked ? "#4718AD" : "#ffffff",
-            borderColor: checked ? "#4718AD" : "#d1d5db",
-          }}
-          transition={{ type: "spring", stiffness: 400, damping: 20 }}
-          className="size-5 rounded-md border flex items-center justify-center peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2"
+        <span
           aria-hidden="true"
+          className="flex size-5 items-center justify-center rounded-sm border border-line-strong bg-white text-white transition-colors duration-150 motion-reduce:transition-none peer-checked:border-brand peer-checked:bg-brand peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand"
         >
-          {checked && (
-            <motion.svg
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ type: "spring", stiffness: 500, damping: 30 }}
-              viewBox="0 0 24 24"
-              className="h-4 w-4 text-white"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3"
-              aria-hidden="true"
-            >
-              <polyline points="20 6 9 17 4 12" />
-            </motion.svg>
-          )}
-        </motion.div>
-      </div>
+          <svg
+            viewBox="0 0 24 24"
+            className="hidden size-4 peer-checked:block group-has-checked:block"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3"
+          >
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </span>
+      </span>
 
-      <span id={`${id}-label`} className="text-sm text-gray-600 leading-snug">
+      <span id={`${id}-label`} className="text-sm leading-snug text-ink-soft">
         {label}
       </span>
     </label>

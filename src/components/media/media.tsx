@@ -3,7 +3,12 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { Pause, Play } from "lucide-react";
-import { isPublishable, type MediaAspect, type MediaItem } from "@/content/media";
+import {
+  isPublishable,
+  resolveMedia,
+  type MediaAspect,
+  type MediaItem,
+} from "@/content/media";
 import MediaPlaceholder from "./placeholder";
 
 const aspectClass: Record<MediaAspect, string> = {
@@ -50,7 +55,13 @@ export default function Media({
       {item.kind === "video" ? (
         <VideoLayer item={item} sizes={sizes} priority={priority} />
       ) : (
-        <ImageLayer src={item.src!} alt={item.alt} sizes={sizes} priority={priority} />
+        <ImageLayer
+          src={resolveMedia(item).src!}
+          srcSet={resolveMedia(item).srcSet}
+          alt={item.alt}
+          sizes={sizes}
+          priority={priority}
+        />
       )}
     </div>
   );
@@ -58,16 +69,18 @@ export default function Media({
 
 function ImageLayer({
   src,
+  srcSet,
   alt,
   sizes,
   priority,
 }: {
   src: string;
+  srcSet?: string;
   alt: string;
   sizes: string;
   priority: boolean;
 }) {
-  if (src.startsWith("/")) {
+  if (src.startsWith("/") && !srcSet) {
     return (
       <Image
         src={src}
@@ -84,6 +97,8 @@ function ImageLayer({
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={src}
+      srcSet={srcSet}
+      sizes={srcSet ? sizes : undefined}
       alt={alt}
       loading={priority ? "eager" : "lazy"}
       decoding="async"
@@ -115,6 +130,7 @@ function VideoLayer({
   sizes: string;
   priority: boolean;
 }) {
+  const resolved = resolveMedia(item);
   const ref = useRef<HTMLVideoElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const [armed, setArmed] = useState(false);
@@ -156,10 +172,10 @@ function VideoLayer({
 
   return (
     <div ref={wrap} className="absolute inset-0">
-      <ImageLayer src={item.poster!} alt="" sizes={sizes} priority={priority} />
+      <ImageLayer src={resolved.poster!} alt="" sizes={sizes} priority={priority} />
       <video
         ref={ref}
-        src={armed ? item.src : undefined}
+        src={armed ? resolved.src : undefined}
         preload="none"
         muted
         loop

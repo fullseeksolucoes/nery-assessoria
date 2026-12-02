@@ -17,7 +17,7 @@ export default function WorkStrip({
       role="region"
       aria-label="Trabalhos em formato vertical. Role para o lado para ver mais."
       tabIndex={0}
-      className="scrollbar-none -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-pl-5 px-5 pb-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:-mx-8 sm:scroll-pl-8 sm:px-8 lg:mx-0 lg:scroll-pl-0 lg:px-0"
+      className={`scrollbar-none -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-pl-5 px-5 pb-2 focus-visible:outline-2 focus-visible:outline-offset-4 sm:-mx-8 sm:scroll-pl-8 sm:px-8 lg:mx-0 lg:scroll-pl-0 lg:px-0 ${onDark ? "focus-visible:outline-white" : "focus-visible:outline-brand"}`}
     >
       {items.map((item, i) => (
         <div
