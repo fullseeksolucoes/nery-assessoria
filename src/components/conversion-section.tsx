@@ -1,43 +1,36 @@
 import Button from "./button";
+import Section from "./section";
+import { whatsappUrl } from "@/content/site";
 
 export default function ConversionSection() {
   return (
-    <section
-      className="py-20 bg-accent relative overflow-hidden"
-      id="conversion"
-      aria-labelledby="conversion-heading"
-    >
-      <div
-        className="absolute inset-0 opacity-10"
-        style={{
-          backgroundImage: "radial-gradient(#fff 1px, transparent 1px)",
-          backgroundSize: "20px 20px",
-        }}
-        aria-hidden="true"
-      />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+    <Section tone="deep" size="lg" id="conversion" labelledBy="conversion-heading">
+      <div className="max-w-2xl">
         <h2
           id="conversion-heading"
-          className="font-manrope font-bold text-3xl md:text-5xl text-white mb-6"
+          className="font-manrope text-title font-extrabold"
         >
-          Hora de decidir como sua empresa vai crescer no digital
+          Vamos organizar o marketing da sua empresa
         </h2>
-        <p className="text-white text-lg md:text-xl mb-10 max-w-2xl mx-auto">
-          Entenda como empresas estão organizando seu digital com estratégia e
-          foco em resultado.
+        <p className="mt-5 max-w-xl text-lg text-paper/85">
+          Conte o que você vende e onde quer chegar. Respondemos com um plano
+          de gravação, postagem e anúncios para o seu caso.
         </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Button href="/contato" onDark>
+            Solicitar orçamento
+          </Button>
           <Button
-            variant="light"
-            href="https://wa.me/5531996569568?text=Olá,%20vim%20pelo%20site%20da%20Nery%20Assessoria%20e%20gostaria%20de%20conversar%20sobre%20o%20crescimento%20do%20meu%20negócio%20no%20Instagram."
-            target="_blank"
-            rel="noopener noreferrer"
-            ariaLabel="Agendar conversa estratégica no WhatsApp"
+            href={whatsappUrl(
+              "Olá, vim pelo site da Nery Assessoria e gostaria de conversar sobre o crescimento do meu negócio no Instagram.",
+            )}
+            variant="secondary"
+            onDark
           >
-            Agendar conversa estratégica
+            Falar no WhatsApp
           </Button>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

@@ -1,54 +1,18 @@
 import {
-  RectangleGroupIcon,
-  LightBulbIcon,
-  VideoCameraIcon,
-  CalendarDaysIcon,
-  ArrowTrendingUpIcon,
-  PaintBrushIcon,
-} from "@heroicons/react/24/outline";
+  Layers,
+  Lightbulb,
+  Video,
+  CalendarDays,
+  TrendingUp,
+  Paintbrush,
+} from "lucide-react";
 
 import ServiceCard from "./service-card";
+import { services } from "@/content/services";
+
+const icons = [Layers, Lightbulb, Video, CalendarDays, TrendingUp, Paintbrush];
 
 export default function ServicesSection() {
-  const services = [
-    {
-      title: "Gestão completa do Instagram",
-      description:
-        "Cuidamos de todo o seu Instagram para você não se preocupar com nada. Planejamento, execução e acompanhamento focados em resultado.",
-      icon: <RectangleGroupIcon className="h-8 w-8" aria-hidden="true" />,
-    },
-    {
-      title: "Criação de conteúdo estratégico",
-      description:
-        "Fotos, vídeos, reels e stories planejados estrategicamente para o seu nicho, com preparação e qualidade profissional.",
-      icon: <LightBulbIcon className="h-8 w-8" aria-hidden="true" />,
-    },
-    {
-      title: "Gravação profissional no local",
-      description:
-        "Vamos até a sua empresa para realizar gravações. Nada de conteúdo improvisado. Tudo passa por preparação e edição.",
-      icon: <VideoCameraIcon className="h-8 w-8" aria-hidden="true" />,
-    },
-    {
-      title: "Postagens diárias e stories",
-      description:
-        "Stories todos os dias e postagens frequentes para manter seu perfil ativo, profissional e relevante.",
-      icon: <CalendarDaysIcon className="h-8 w-8" aria-hidden="true" />,
-    },
-    {
-      title: "Tráfego pago estratégico",
-      description:
-        "Gestão de anúncios no Instagram e Facebook Ads focada em alcance, engajamento e conversão.",
-      icon: <ArrowTrendingUpIcon className="h-8 w-8" aria-hidden="true" />,
-    },
-    {
-      title: "Artes e identidade visual",
-      description:
-        "Criação de artes para redes sociais e materiais promocionais como ofertas, campanhas e materiais promocionais.",
-      icon: <PaintBrushIcon className="h-8 w-8" aria-hidden="true" />,
-    },
-  ];
-
   return (
     <section
       className="py-12"
@@ -64,7 +28,7 @@ export default function ServicesSection() {
             Tudo o que sua empresa precisa para crescer no Instagram
           </h2>
 
-          <p className="text-gray-600">
+          <p className="text-ink-soft">
             Não entregamos serviços soltos. Cuidamos de todo o processo, do
             conteúdo ao tráfego pago, com estratégia e foco em resultado real.
           </p>
@@ -75,15 +39,18 @@ export default function ServicesSection() {
           role="list"
           aria-label="Lista de serviços"
         >
-          {services.map((service, index) => (
-            <ServiceCard
-              key={service.title}
-              index={index}
-              icon={service.icon}
-              title={service.title}
-              description={service.description}
-            />
-          ))}
+          {services.map((service, index) => {
+            const Icon = icons[index];
+            return (
+              <ServiceCard
+                key={service.title}
+                index={index}
+                icon={<Icon className="h-8 w-8" aria-hidden="true" />}
+                title={service.title}
+                description={service.description}
+              />
+            );
+          })}
         </div>
       </div>
     </section>

@@ -14,7 +14,7 @@ export default function MethodStep({
   return (
     <div className="relative flex items-start gap-8 group">
       <div className="z-10 flex items-center justify-center w-14 h-14 rounded-full bg-white border-2 border-slate-100 text-accent shadow-sm group-hover:border-accent transition-colors">
-        <span className="material-symbols-outlined">{icon}</span>
+        {icon}
       </div>
       <div className="flex-1 pt-2">
         <h3 className="text-xl font-bold text-primary">

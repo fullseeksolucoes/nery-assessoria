@@ -1,7 +1,9 @@
+import { Quote } from "lucide-react";
 import Image from "next/image";
 
 interface TestimonialsCardProps {
   photo: string;
+  photoAuthorized?: boolean;
   entreprise: string;
   testimonial: string;
   name: string;
@@ -10,6 +12,7 @@ interface TestimonialsCardProps {
 
 export default function TestimonialsCard({
   photo,
+  photoAuthorized = false,
   entreprise,
   testimonial,
   name,
@@ -24,25 +27,22 @@ export default function TestimonialsCard({
         className="mb-6 text-accent/40 group-hover:text-accent transition-colors"
         aria-hidden="true"
       >
-        <span
-          className="material-symbols-outlined"
-          style={{ fontSize: "48px" }}
-        >
-          format_quote
-        </span>
+        <Quote className="size-10" />
       </div>
       <blockquote className="text-lg leading-relaxed flex-1 mb-6">
         <p>&quot;{testimonial}&quot;</p>
       </blockquote>
       <footer className="flex items-center gap-4 pt-6 border-t border-gray-50">
-        <Image
+        {photoAuthorized && (
+          <Image
           src={photo}
-          alt=""
+          alt={`${name}, ${job} na ${entreprise}`}
           width={40}
           height={40}
           className="h-10 w-10 rounded-full bg-accent/10 object-cover"
           loading="lazy"
         />
+        )}
         <div>
           <cite className="font-black text-slate-900 not-italic">{name}</cite>
           <p className="text-xs font-medium text-accent uppercase tracking-wide">

@@ -1,3 +1,5 @@
+import Container from "./container";
+
 const companies = [
   { name: "AgroPet", instagram: "https://www.instagram.com/agropetsabara/" },
   {
@@ -17,58 +19,37 @@ const companies = [
   { name: "Vclean", instagram: "https://www.instagram.com/vcleanloja/" },
 ];
 
+/** Lista estática de empresas atendidas (sem marquee). Logos só com autorização. */
 export default function PartnerCompanies() {
   return (
     <section
-      className="py-12"
+      className="border-b border-line py-10"
       id="partner-companies"
       aria-labelledby="partners-heading"
     >
-      <div className="max-w-7xl mx-auto px-6">
+      <Container className="flex flex-col gap-4 md:flex-row md:items-baseline md:gap-10">
         <h2
           id="partners-heading"
-          className="mb-8 text-center text-sm font-medium uppercase tracking-widest text-foreground/70"
+          className="shrink-0 text-base font-semibold text-ink-soft"
         >
           Empresas que confiam em nós
         </h2>
-
-        <div
-          className="relative overflow-hidden marquee-mask"
-          role="marquee"
-          aria-label="Lista de empresas parceiras em movimento"
-        >
-          <div className="flex w-max animate-marquee gap-12 items-center opacity-70">
-            {/* lista 1 */}
-            {companies.map((company) => (
+        <ul className="flex flex-wrap gap-x-8 gap-y-2">
+          {companies.map((company) => (
+            <li key={company.name}>
               <a
-                key={`a-${company.name}`}
                 href={company.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Visitar Instagram da ${company.name}`}
-                className="text-lg font-semibold text-foreground/70 hover:text-accent hover:opacity-100 transition-colors duration-300 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm"
+                aria-label={`Instagram da ${company.name}`}
+                className="rounded-sm text-lg font-bold text-ink underline-offset-4 transition-colors hover:text-brand hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
                 {company.name}
               </a>
-            ))}
-
-            {/* lista 2 (duplicada para efeito contínuo) */}
-            {companies.map((company) => (
-              <a
-                key={`b-${company.name}`}
-                href={company.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-hidden="true"
-                tabIndex={-1}
-                className="text-lg font-semibold text-foreground/70 hover:text-accent hover:opacity-100 transition-colors duration-300 whitespace-nowrap"
-              >
-                {company.name}
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
+            </li>
+          ))}
+        </ul>
+      </Container>
     </section>
   );
 }

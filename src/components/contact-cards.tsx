@@ -1,7 +1,4 @@
-import {
-  EnvelopeIcon,
-  ChatBubbleLeftRightIcon,
-} from "@heroicons/react/24/outline";
+import { Mail, MessagesSquare } from "lucide-react";
 
 interface ContactCardProps {
   href: string;
@@ -43,7 +40,7 @@ export default function ContactCards() {
     <div className="grid gap-4 sm:grid-cols-2">
       <ContactCard
         href="mailto:contato@neryassessoria.com.br"
-        icon={<EnvelopeIcon className="size-6" />}
+        icon={<Mail className="size-6" />}
         iconBgClass="bg-accent/10 text-accent"
         iconHoverClass="group-hover:bg-accent group-hover:text-white"
         label="Email"
@@ -51,7 +48,7 @@ export default function ContactCards() {
       />
       <ContactCard
         href="https://wa.me/5531996569568?text=Oi,%20vim%20pelo%20site%20e%20quero%20entender%20como%20funciona%20a%20assessoria%20de%20marketing."
-        icon={<ChatBubbleLeftRightIcon className="size-6" />}
+        icon={<MessagesSquare className="size-6" />}
         iconBgClass="bg-emerald-500/10 text-emerald-600"
         iconHoverClass="group-hover:bg-emerald-500 group-hover:text-white"
         label="WhatsApp"

@@ -1,35 +1,13 @@
-import ChartBarIcon from "@heroicons/react/24/solid/esm/ChartBarIcon";
+import { BarChart3, Lightbulb, Rocket, TrendingUp } from "lucide-react";
 import MethodTimeline from "./method-timeline";
-import LightBulbIcon from "@heroicons/react/24/solid/esm/LightBulbIcon";
-import RocketLaunchIcon from "@heroicons/react/24/solid/esm/RocketLaunchIcon";
-import ArrowTrendingUpIcon from "@heroicons/react/24/solid/esm/ArrowTrendingUpIcon";
+import { methodSteps } from "@/content/method";
 
-const methodSteps = [
-  {
-    icon: <ChartBarIcon className="h-5 w-5" />,
-    title: "Diagnóstico",
-    description:
-      "Antes de qualquer ação, entendemos o cenário atual. Analisamos o perfil, os números, a comunicação e o posicionamento da marca para identificar o que está funcionando e o que precisa mudar.",
-  },
-  {
-    icon: <LightBulbIcon className="h-5 w-5" />,
-    title: "Estratégia",
-    description:
-      "Com o diagnóstico em mãos, traçamos o caminho. Criamos um plano personalizado, alinhado aos objetivos do negócio, ao público e à realidade de cada empresa.",
-  },
-  {
-    icon: <RocketLaunchIcon className="h-5 w-5" />,
-    title: "Execução",
-    description:
-      "Aqui é onde o trabalho acontece. Produzimos conteúdo, realizamos gravações, cuidamos das postagens e do tráfego pago, tudo com atenção aos detalhes e consistência.",
-  },
-  {
-    icon: <ArrowTrendingUpIcon className="h-5 w-5" />,
-    title: "Otimização",
-    description:
-      "Acompanhamos os resultados de perto. Ajustamos estratégias, melhoramos o desempenho e refinamos as ações para gerar cada vez mais resultado.",
-  },
-];
+const icons = [BarChart3, Lightbulb, Rocket, TrendingUp];
+
+const steps = methodSteps.map((step, i) => {
+  const Icon = icons[i];
+  return { ...step, icon: <Icon className="h-5 w-5" aria-hidden="true" /> };
+});
 
 export default function MethodSection() {
   return (
@@ -39,11 +17,11 @@ export default function MethodSection() {
           <h2 className="font-manrope text-3xl md:text-4xl font-extrabold text-primary mb-4">
             O Método Nery
           </h2>
-          <p className="text-slate-600 text-lg">
+          <p className="text-ink-soft text-lg">
             Nossa forma prática e estratégica de gerar crescimento consistente.
           </p>
         </div>
-        <MethodTimeline steps={methodSteps} />
+        <MethodTimeline steps={steps} />
       </div>
     </section>
   );

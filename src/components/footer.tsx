@@ -1,165 +1,145 @@
 import Link from "next/link";
-import { Mail, MapPinHouse } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa6";
-import { FaFacebookSquare } from "react-icons/fa";
-import { RiInstagramFill } from "react-icons/ri";
+import { Facebook, Instagram, Mail, MapPin, MessageCircle } from "lucide-react";
+import Container from "./container";
 import Logo from "./logo";
+import { WHATSAPP_DEFAULT } from "@/content/site";
+
+const link =
+  "inline-flex items-center gap-2 rounded-sm text-paper/85 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 export default function Footer() {
   return (
     <footer
-      className="bg-primary text-white pt-16 pb-8 border-t border-white/10"
-      role="contentinfo"
+      className="bg-brand-deep pb-8 pt-16 text-paper"
       aria-label="Rodapé do site"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+      <Container>
+        <div className="mb-12 grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <Logo size="lg" variant="white" />
-            </div>
-            <p className="text-gray-300 text-sm leading-relaxed">
+            <Logo size="lg" variant="white" />
+            <p className="max-w-xs text-sm leading-relaxed text-paper/85">
               Assessoria de marketing focada na gestão completa do Instagram.
             </p>
-            <nav aria-label="Redes sociais" className="flex gap-4 pt-2">
-              <a
-                className="text-gray-300 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-sm"
-                href="https://www.instagram.com/nery.assessoria/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Siga-nos no Instagram"
-              >
-                <RiInstagramFill size={18} aria-hidden="true" />
-              </a>
-              <a
-                className="text-gray-300 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-sm"
-                href="https://www.facebook.com/share/16cuNUoQcV/?mibextid=wwXIfr"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Siga-nos no Facebook"
-              >
-                <FaFacebookSquare size={18} aria-hidden="true" />
-              </a>
-            </nav>
-          </div>
-          <nav aria-label="Links da empresa">
-            <p className="font-bold text-lg mb-6">Empresa</p>
-            <ul className="space-y-3 text-sm text-gray-300">
+            <ul className="flex gap-2 pt-1" aria-label="Redes sociais">
               <li>
-                <Link
-                  href="/sobre"
-                  className="hover:text-gray-200 hover:underline underline-offset-4 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-sm"
+                <a
+                  className="flex size-11 items-center justify-center rounded-full text-paper/85 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  href="https://www.instagram.com/nery.assessoria/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram da Nery Assessoria"
                 >
+                  <Instagram className="size-5" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  className="flex size-11 items-center justify-center rounded-full text-paper/85 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  href="https://www.facebook.com/share/16cuNUoQcV/?mibextid=wwXIfr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook da Nery Assessoria"
+                >
+                  <Facebook className="size-5" aria-hidden="true" />
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <nav aria-label="Links da empresa">
+            <p className="mb-5 text-lg font-bold">Empresa</p>
+            <ul className="space-y-3 text-sm">
+              <li>
+                <Link href="/sobre" className={link}>
                   Sobre nós
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/servicos"
-                  className="hover:text-gray-200 hover:underline underline-offset-4 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-sm"
-                >
+                <Link href="/servicos" className={link}>
                   Serviços
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/contato"
-                  className="hover:text-gray-200 hover:underline underline-offset-4 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-sm"
-                >
-                  Contato
+                <Link href="/depoimentos" className={link}>
+                  Depoimentos
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/depoimentos"
-                  className="hover:text-gray-200 hover:underline underline-offset-4 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-sm"
-                >
-                  Depoimentos
+                <Link href="/contato" className={link}>
+                  Contato
                 </Link>
               </li>
             </ul>
           </nav>
+
           <div>
-            <p className="font-bold text-lg mb-6">Nossos Serviços</p>
-            <ul className="space-y-3 text-sm text-gray-400" role="list">
+            <p className="mb-5 text-lg font-bold">Nossos serviços</p>
+            <ul className="space-y-3 text-sm text-paper/85">
               <li>Gestão completa do Instagram</li>
               <li>Criação de conteúdo</li>
               <li>Postagens diárias</li>
               <li>Tráfego pago</li>
             </ul>
           </div>
+
           <address className="not-italic">
-            <p className="font-bold text-lg mb-6">Contato</p>
-            <ul className="space-y-3 text-sm text-gray-300">
+            <p className="mb-5 text-lg font-bold">Contato</p>
+            <ul className="space-y-3 text-sm">
               <li>
-                <a
-                  className="flex items-center gap-2 hover:text-gray-200 hover:underline underline-offset-4 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-sm"
-                  href="mailto:contato@neryassessoria.com.br"
-                  aria-label="Enviar email para contato@neryassessoria.com.br"
-                >
-                  <Mail size={16} aria-hidden="true" />
+                <a className={link} href="mailto:contato@neryassessoria.com.br">
+                  <Mail className="size-4" aria-hidden="true" />
                   contato@neryassessoria.com.br
                 </a>
               </li>
               <li>
                 <a
-                  className="flex items-center gap-2 hover:text-gray-200 hover:underline underline-offset-4 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-sm"
-                  href="https://wa.me/5531996569568?text=Oi,%20vim%20pelo%20site%20e%20quero%20entender%20como%20funciona%20a%20assessoria%20de%20marketing."
+                  className={link}
+                  href={WHATSAPP_DEFAULT}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Enviar mensagem no WhatsApp para (31) 99656-9568"
                 >
-                  <FaWhatsapp size={16} aria-hidden="true" />
-                  (31) 99656-9568
+                  <MessageCircle className="size-4" aria-hidden="true" />
+                  WhatsApp (31) 99656-9568
                 </a>
               </li>
               <li>
                 <a
-                  className="flex items-center gap-2 hover:text-gray-200 hover:underline underline-offset-4 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-sm"
+                  className={link}
                   href="https://maps.app.goo.gl/gxzx7pBsJGkiKbvG8"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Ver localização no Google Maps"
                 >
-                  <MapPinHouse size={16} aria-hidden="true" />
-                  Belo Horizonte, MG - Brasil
+                  <MapPin className="size-4" aria-hidden="true" />
+                  Belo Horizonte, MG
                 </a>
               </li>
             </ul>
           </address>
         </div>
-        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-300">
+
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-8 text-sm text-paper/85 md:flex-row md:items-center">
           <p>
-            <span aria-label="Copyright">&copy;</span>{" "}
-            {new Date().getFullYear()}{" "}
-            <span className="text-white">Nery Assessoria Marketing</span> |
+            &copy; {new Date().getFullYear()} Nery Assessoria Marketing.
             Desenvolvido por{" "}
             <a
               href="https://www.fullseek.com.br/"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Visite o perfil da FullSeek Soluções Tecnológicas"
-              className="text-white hover:text-gray-300 transition-colors font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-sm"
+              className="rounded-sm font-medium text-white underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               FullSeek Soluções Tecnológicas
             </a>
           </p>
-          <nav aria-label="Links legais" className="flex gap-6 mt-4 md:mt-0">
-            <Link
-              href="/politica-de-privacidade"
-              className="hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-sm"
-            >
+          <nav aria-label="Links legais" className="flex gap-6">
+            <Link href="/politica-de-privacidade" className={link}>
               Política de privacidade
             </Link>
-            <Link
-              href="/termos-de-servico"
-              className="hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-sm"
-            >
+            <Link href="/termos-de-servico" className={link}>
               Termos de serviço
             </Link>
           </nav>
         </div>
-      </div>
+      </Container>
     </footer>
   );
 }

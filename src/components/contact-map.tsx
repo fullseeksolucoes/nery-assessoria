@@ -1,4 +1,4 @@
-import { MapPinIcon } from "@heroicons/react/24/solid";
+import { MapPin } from "lucide-react";
 import Image from "next/image";
 
 export default function ContactMap() {
@@ -36,7 +36,7 @@ export default function ContactMap() {
       {/* Badge de localização */}
       <div className="absolute bottom-4 left-4 rounded-lg bg-white/90 px-4 py-2 backdrop-blur-sm shadow-sm">
         <div className="flex items-center gap-2">
-          <MapPinIcon className="size-4 text-accent" />
+          <MapPin className="size-4 text-accent" />
           <span className="text-sm font-semibold text-foreground">
             Belo Horizonte, MG - Brasil
           </span>

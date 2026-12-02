@@ -207,3 +207,26 @@ Se o dono tiver ou conseguir 6–8 imagens verticais reais dos clientes, a B val
 1. Escolha: **A**, **B**, ou **A com ajustes** (diga quais).
 2. Preencher no `prompt-redesign.md` as 2–3 referências de sites que você admira, se quiser que eu as considere.
 3. Confirmar se a "pauta da semana" na home pode ser um exemplo ilustrativo, rotulado como exemplo, ou se prefere uma imagem real do trabalho.
+
+---
+
+## Decisão (2 dez 2026): híbrido A + faixa 9:16 da B
+
+O cliente vai fornecer material real (fotos da equipe e do espaço, vídeos e posts verticais). Isso remove o principal risco da Direção B (falta de imagem). Decisão:
+
+- **Base:** Direção A (claro, tipográfico, roxo exato da marca, Manrope, logo atual).
+- **Elemento memorável:** a faixa de quadros verticais 9:16 da B, no hero, sobre uma seção `--brand-deep`.
+- **Sai do hero:** a "pauta da semana" (pode voltar como bloco menor no método ou ser removida).
+- **Âmbar (`--marker`):** um lugar por tela. Hoje, o botão primário sobre fundo escuro (hero e CTA final).
+- **Postura:** clareza (referência Collins) e cor contida (referência That Lot).
+
+### Direção B pura, registrada como alternativa
+
+A Direção B descrita acima (fundo `--night` em todo o site, Bricolage Grotesque, lilás como ação, mosaico assimétrico de serviços, método com coluna fixa) continua válida como alternativa. Para retomá-la basta trocar os tokens do `@theme` e os `tone` das seções; os componentes de mídia (`<Media>`, `<WorkStrip>`, `<TeamPhoto>`, `<SpaceGallery>`) são os mesmos nas duas direções. O risco que sobra é a mudança de identidade: o roxo #4718AD quase some no escuro (1,8:1) e viraria lilás.
+
+### Regras do material (implementadas em `src/content/media.ts` e `src/components/media/`)
+
+1. Slots tipados: `<WorkStrip>` (9:16, scroll-snap), `<TeamPhoto>`, `<SpaceGallery>`, todos sobre `<Media>`.
+2. Vídeo fica fora do repositório: `<Media>` recebe URL externa, usa poster, `preload="none"`, `muted`, `playsInline`, carrega só quando visível e tem botão de pausa. Sem hospedagem definida, nenhuma integração foi feita.
+3. Todo item tem `alt`, `credit` e `authorization` no dado. Sem os três (e sem arquivo), o site mostra placeholder marcado. Rosto e logo exigem autorização do tipo correto.
+4. Números de resultado só aparecem com `source` e `authorizedBy` (`src/content/results.ts`). Sem isso, `[PLACEHOLDER: dado real aqui]`.

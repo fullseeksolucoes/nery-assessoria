@@ -1,29 +1,12 @@
 "use client";
 
+import { ArrowRight, ArrowLeft } from "lucide-react";
+
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import ArrowRightIcon from "@heroicons/react/24/outline/esm/ArrowRightIcon";
-import ArrowLeftIcon from "@heroicons/react/24/outline/esm/ArrowLeftIcon";
 import TestimonialsCard from "./testimonials-card";
+import { testimonials } from "@/content/testimonials";
 
-const testimonials = [
-  {
-    photo: "/testimonials/nery-barber/samuel.webp",
-    entreprise: "Nery Barber",
-    testimonial:
-      "Desde que a Nery Assessoria entrou com a gente, tudo ficou mais claro e profissional. O marketing deixou de ser só postagem e passou a ser estratégia. Dá pra ver o cuidado, a dedicação e o quanto eles realmente se importam com o crescimento da barbearia e dos colaboradores.",
-    name: "Samuel Pedro",
-    job: "Barbeiro Profissional",
-  },
-  {
-    photo: "/testimonials/nery-barber/igor.webp",
-    entreprise: "Nery Barber",
-    testimonial:
-      "Nery Assessoria vai muito além do que só marketing, ela cuida da nossa imagem como se fosse para si próprio, deixando cada vez mais profissional e de alto padrão. Deu para ver o resultado já no primeiro mês de Nery Assessoria, o rosto da Nery Barber mudou e foi para um nível muito acima.",
-    name: "Igor Augusto",
-    job: "Barbeiro Profissional",
-  },
-];
 
 const ITEMS_PER_PAGE = 6;
 
@@ -92,7 +75,7 @@ export default function TestimonialsSection() {
               aria-label="Ver depoimentos anteriores"
               className="size-10 rounded-full border border-gray-200 bg-white flex items-center justify-center hover:bg-gray-100 disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-colors"
             >
-              <ArrowLeftIcon className="size-3" aria-hidden="true" />
+              <ArrowLeft className="size-3" aria-hidden="true" />
             </button>
 
             <button
@@ -101,7 +84,7 @@ export default function TestimonialsSection() {
               aria-label="Ver próximos depoimentos"
               className="size-10 rounded-full bg-accent text-white flex items-center justify-center hover:bg-accent/80 shadow-lg shadow-accent/20 disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-colors"
             >
-              <ArrowRightIcon className="size-3" aria-hidden="true" />
+              <ArrowRight className="size-3" aria-hidden="true" />
             </button>
           </nav>
         </header>
@@ -158,7 +141,7 @@ export default function TestimonialsSection() {
               aria-label="Ver depoimento anterior"
               className="size-9 rounded-full border border-gray-200 bg-white flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-colors hover:bg-gray-100"
             >
-              <ArrowLeftIcon className="size-3" aria-hidden="true" />
+              <ArrowLeft className="size-3" aria-hidden="true" />
             </button>
 
             <button
@@ -166,7 +149,7 @@ export default function TestimonialsSection() {
               aria-label="Ver próximo depoimento"
               className="size-9 rounded-full bg-accent text-white flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-colors hover:bg-accent/80"
             >
-              <ArrowRightIcon className="size-3" aria-hidden="true" />
+              <ArrowRight className="size-3" aria-hidden="true" />
             </button>
           </nav>
         </div>

@@ -1,0 +1,29 @@
+import { spaceGallery, type MediaItem } from "@/content/media";
+import Media from "./media";
+
+export default function SpaceGallery({
+  items = spaceGallery,
+}: {
+  items?: MediaItem[];
+}) {
+  return (
+    <ul className="grid gap-4 sm:grid-cols-3">
+      {items.map((item) => (
+        <li key={item.id}>
+          <figure>
+            <Media
+              item={item}
+              sizes="(min-width: 640px) 33vw, 100vw"
+              className="rounded-(--radius-card)"
+            />
+            {item.caption && (
+              <figcaption className="mt-2 text-sm text-ink-soft">
+                {item.caption}
+              </figcaption>
+            )}
+          </figure>
+        </li>
+      ))}
+    </ul>
+  );
+}

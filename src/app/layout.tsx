@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Inter } from "next/font/google";
-import "material-symbols/outlined.css";
 import "./globals.css";
 import { ToastContainer } from "react-toastify";
 
@@ -23,7 +22,7 @@ const baseUrl = "https://www.neryassessoria.com.br";
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#1a1a2e",
+  themeColor: "#2b1b4d",
 };
 
 export const metadata: Metadata = {

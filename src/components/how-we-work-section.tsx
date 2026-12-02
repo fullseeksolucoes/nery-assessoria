@@ -1,24 +1,22 @@
-import MagnifyingGlassIcon from "@heroicons/react/24/solid/esm/MagnifyingGlassIcon";
-import RocketLaunchIcon from "@heroicons/react/24/solid/esm/RocketLaunchIcon";
-import ArrowTrendingUpIcon from "@heroicons/react/24/solid/esm/ArrowTrendingUpIcon";
+import { Search, Rocket, TrendingUp } from "lucide-react";
 
 import HowWeWorkTimeline from "./how-we-work-timeline";
 
 export default function HowWeWorkSection() {
   const steps = [
     {
-      icon: <MagnifyingGlassIcon className="h-5 w-5" />,
+      icon: <Search className="h-5 w-5" />,
       title: "Diagnóstico",
       description: "Entendemos seu negócio, seu público e seus objetivos.",
     },
     {
-      icon: <RocketLaunchIcon className="h-5 w-5" />,
+      icon: <Rocket className="h-5 w-5" />,
       title: "Execução estratégica",
       description:
         "Planejamos e executamos tudo de forma profissional.",
     },
     {
-      icon: <ArrowTrendingUpIcon className="h-5 w-5" />,
+      icon: <TrendingUp className="h-5 w-5" />,
       title: "Crescimento contínuo",
       description:
         "Acompanhamos métricas e evoluímos continuamente.",

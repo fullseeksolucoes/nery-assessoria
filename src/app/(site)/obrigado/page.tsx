@@ -1,5 +1,5 @@
+import { CheckCircle2 } from "lucide-react";
 import Link from "next/link";
-import { CheckCircleIcon } from "@heroicons/react/24/solid";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -16,7 +16,7 @@ export default function ObrigadoPage() {
       <div className="max-w-xl w-full text-center">
         <div className="flex justify-center mb-6">
           <div className="h-16 w-16 rounded-full bg-green-100 flex items-center justify-center">
-            <CheckCircleIcon className="h-10 w-10 text-green-600" />
+            <CheckCircle2 className="h-10 w-10 text-green-600" />
           </div>
         </div>
 

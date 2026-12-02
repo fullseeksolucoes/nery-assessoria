@@ -16,7 +16,7 @@ export default function NavLink({ href, children }: NavLinkProps) {
     <Link
       href={href}
       aria-current={isCurrent ? "page" : undefined}
-      className="text-sm font-medium text-gray-600 hover:text-accent aria-[current=page]:text-accent aria-[current=page]:font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm"
+      className="text-sm font-medium text-ink-soft hover:text-brand aria-[current=page]:text-brand aria-[current=page]:font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand rounded-sm"
     >
       {children}
     </Link>

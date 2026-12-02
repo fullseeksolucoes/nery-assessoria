@@ -1,8 +1,10 @@
-import BannerHero from "@/components/banner-hero";
 import ConversionSection from "@/components/conversion-section";
-import OurApproach from "@/components/OurApproach";
+import Hero from "@/components/home/hero";
+import MethodSteps from "@/components/home/method-steps";
 import PartnerCompanies from "@/components/partner-companies";
-import ServicesSection from "@/components/services-section";
+import Proof from "@/components/home/proof";
+import ServicesList from "@/components/home/services-list";
+import TeamSpace from "@/components/home/team-space";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -20,11 +22,13 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-background">
-      <BannerHero />
+    <div>
+      <Hero />
       <PartnerCompanies />
-      <ServicesSection />
-      <OurApproach />
+      <ServicesList />
+      <MethodSteps />
+      <TeamSpace />
+      <Proof />
       <ConversionSection />
     </div>
   );

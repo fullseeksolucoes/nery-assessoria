@@ -22,7 +22,7 @@ export default function Logo({ size = "md", variant = "normal" }: LogoProps) {
     <Link
       href="/"
       aria-label="Ir para página inicial - Nery Assessoria Marketing"
-      className="inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm"
+      className="inline-block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
     >
       <Image
         src={variants[variant]}
