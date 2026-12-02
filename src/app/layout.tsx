@@ -4,6 +4,7 @@ import "./globals.css";
 import Analytics from "@/components/analytics";
 import CookieBanner from "@/components/cookie-banner";
 import { pages } from "@/content/seo";
+import { GA_ID } from "@/lib/analytics";
 import { siteJsonLd, toJsonLd } from "@/lib/jsonld";
 import { SITE_NAME, SITE_NAME_FULL, SITE_URL } from "@/lib/seo";
 
@@ -72,8 +73,12 @@ export default function RootLayout({
       </head>
       <body className={`${manrope.variable} ${inter.variable} antialiased`}>
         {children}
-        <CookieBanner />
-        <Analytics />
+        {GA_ID && (
+          <>
+            <CookieBanner />
+            <Analytics />
+          </>
+        )}
       </body>
     </html>
   );

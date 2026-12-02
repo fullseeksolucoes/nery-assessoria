@@ -1,5 +1,13 @@
 import { SITE_NAME_FULL, SITE_URL } from "./seo";
 import { services } from "@/content/services";
+import {
+  EMAIL,
+  FACEBOOK_URL,
+  INSTAGRAM_URL,
+  PHONE_E164,
+} from "@/content/site";
+
+const sameAs = [INSTAGRAM_URL, FACEBOOK_URL];
 
 const ORG_ID = `${SITE_URL}/#organization`;
 
@@ -34,15 +42,12 @@ export const siteJsonLd = {
       },
       contactPoint: {
         "@type": "ContactPoint",
-        telephone: "+55-31-99656-9568",
-        email: "contato@neryassessoria.com.br",
+        telephone: PHONE_E164,
+        email: EMAIL,
         contactType: "customer service",
         availableLanguage: "Portuguese",
       },
-      sameAs: [
-        "https://www.instagram.com/nery.assessoria/",
-        "https://www.facebook.com/share/16cuNUoQcV/",
-      ],
+      sameAs,
     },
     {
       "@type": "WebSite",
@@ -58,8 +63,8 @@ export const siteJsonLd = {
       name: SITE_NAME_FULL,
       url: SITE_URL,
       image: `${SITE_URL}/logo/logo-horizontal.png`,
-      telephone: "+55-31-99656-9568",
-      email: "contato@neryassessoria.com.br",
+      telephone: PHONE_E164,
+      email: EMAIL,
       address: {
         "@type": "PostalAddress",
         addressLocality: "Belo Horizonte",
@@ -68,10 +73,7 @@ export const siteJsonLd = {
       },
       areaServed,
       parentOrganization: { "@id": ORG_ID },
-      sameAs: [
-        "https://www.instagram.com/nery.assessoria/",
-        "https://www.facebook.com/share/16cuNUoQcV/",
-      ],
+      sameAs,
     },
   ],
 };

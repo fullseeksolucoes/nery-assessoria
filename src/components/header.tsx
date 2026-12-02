@@ -2,13 +2,7 @@ import Logo from "./logo";
 import { MobileMenu } from "./menu-mobile";
 import Button from "./button";
 import NavLink from "./nav-link";
-
-export const navItems = [
-  { href: "/servicos", label: "Serviços" },
-  { href: "/sobre", label: "Sobre" },
-  { href: "/depoimentos", label: "Depoimentos" },
-  { href: "/contato", label: "Contato" },
-] as const;
+import { navItems } from "@/content/site";
 
 export default function Header() {
   return (

@@ -1,24 +1,30 @@
 import { Mail, MapPin, MessageCircle } from "lucide-react";
-import { WHATSAPP_DEFAULT } from "@/content/site";
+import {
+  EMAIL,
+  MAPS_URL,
+  PHONE_DISPLAY,
+  WHATSAPP_DEFAULT,
+} from "@/content/site";
 
 const rows = [
   {
     icon: Mail,
     label: "E-mail",
-    value: "contato@neryassessoria.com.br",
-    href: "mailto:contato@neryassessoria.com.br",
+    value: EMAIL,
+    href: `mailto:${EMAIL}`,
   },
   {
     icon: MessageCircle,
     label: "WhatsApp",
-    value: "(31) 99656-9568",
+    value: PHONE_DISPLAY,
     href: WHATSAPP_DEFAULT,
+    origin: "contato-canais",
   },
   {
     icon: MapPin,
     label: "Atendimento",
     value: "Belo Horizonte e região",
-    href: "https://maps.app.goo.gl/gxzx7pBsJGkiKbvG8",
+    href: MAPS_URL,
   },
 ];
 
@@ -26,13 +32,13 @@ export default function ContactInfo() {
   return (
     <div>
       <ul>
-        {rows.map(({ icon: Icon, label, value, href }) => (
+        {rows.map(({ icon: Icon, label, value, href, origin }) => (
           <li key={label} className="border-t border-line first:border-t-0">
             <a
               href={href}
               target={href.startsWith("http") ? "_blank" : undefined}
               rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-              data-origin={label === "WhatsApp" ? "contato-canais" : undefined}
+              data-origin={origin}
               className="group flex items-center gap-4 rounded-(--radius-control) py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-wash text-brand">

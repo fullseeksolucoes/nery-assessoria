@@ -18,16 +18,14 @@ export const cloudinaryEnabled = () => BASE !== null;
 
 const ratio = (a: MediaAspect) => a.replace("/", ":");
 
-export function cloudinaryImage(
-  publicId: string,
-  aspect: MediaAspect,
-  widths: number[] = [320, 480, 720, 960],
-) {
+const WIDTHS = [320, 480, 720, 960];
+
+export function cloudinaryImage(publicId: string, aspect: MediaAspect) {
   const url = (w: number) =>
     `${BASE}/image/upload/f_auto,q_auto,c_fill,g_auto,ar_${ratio(aspect)},w_${w}/${publicId}`;
   return {
-    src: url(widths[1] ?? widths[0]),
-    srcSet: widths.map((w) => `${url(w)} ${w}w`).join(", "),
+    src: url(480),
+    srcSet: WIDTHS.map((w) => `${url(w)} ${w}w`).join(", "),
   };
 }
 

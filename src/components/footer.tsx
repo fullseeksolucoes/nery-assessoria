@@ -3,10 +3,24 @@ import { Facebook, Instagram, Mail, MapPin, MessageCircle } from "lucide-react";
 import Container from "./container";
 import CookiePreferences from "./cookie-preferences";
 import Logo from "./logo";
-import { WHATSAPP_DEFAULT } from "@/content/site";
+import { services } from "@/content/services";
+import {
+  EMAIL,
+  FACEBOOK_URL,
+  INSTAGRAM_URL,
+  MAPS_URL,
+  PHONE_DISPLAY,
+  WHATSAPP_DEFAULT,
+  navItems,
+} from "@/content/site";
 
 const link =
   "inline-flex items-center gap-2 rounded-sm text-paper/85 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+
+const socials = [
+  { href: INSTAGRAM_URL, label: "Instagram da Nery Assessoria", Icon: Instagram },
+  { href: FACEBOOK_URL, label: "Facebook da Nery Assessoria", Icon: Facebook },
+];
 
 export default function Footer() {
   return (
@@ -22,64 +36,41 @@ export default function Footer() {
               Assessoria de marketing focada na gestão completa do Instagram.
             </p>
             <ul className="flex gap-2 pt-1" aria-label="Redes sociais">
-              <li>
-                <a
-                  className="flex size-11 items-center justify-center rounded-full text-paper/85 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                  href="https://www.instagram.com/nery.assessoria/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram da Nery Assessoria"
-                >
-                  <Instagram className="size-5" aria-hidden="true" />
-                </a>
-              </li>
-              <li>
-                <a
-                  className="flex size-11 items-center justify-center rounded-full text-paper/85 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                  href="https://www.facebook.com/share/16cuNUoQcV/?mibextid=wwXIfr"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Facebook da Nery Assessoria"
-                >
-                  <Facebook className="size-5" aria-hidden="true" />
-                </a>
-              </li>
+              {socials.map(({ href, label, Icon }) => (
+                <li key={href}>
+                  <a
+                    className="flex size-11 items-center justify-center rounded-full text-paper/85 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                  >
+                    <Icon className="size-5" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
           <nav aria-label="Links da empresa">
             <p className="mb-5 text-lg font-bold">Empresa</p>
             <ul className="space-y-3 text-sm">
-              <li>
-                <Link href="/sobre" className={link}>
-                  Sobre nós
-                </Link>
-              </li>
-              <li>
-                <Link href="/servicos" className={link}>
-                  Serviços
-                </Link>
-              </li>
-              <li>
-                <Link href="/depoimentos" className={link}>
-                  Depoimentos
-                </Link>
-              </li>
-              <li>
-                <Link href="/contato" className={link}>
-                  Contato
-                </Link>
-              </li>
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={link}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </nav>
 
           <div>
             <p className="mb-5 text-lg font-bold">Nossos serviços</p>
             <ul className="space-y-3 text-sm text-paper/85">
-              <li>Gestão completa do Instagram</li>
-              <li>Criação de conteúdo</li>
-              <li>Postagens diárias</li>
-              <li>Tráfego pago</li>
+              {services.slice(0, 4).map((s) => (
+                <li key={s.title}>{s.title}</li>
+              ))}
             </ul>
           </div>
 
@@ -87,9 +78,9 @@ export default function Footer() {
             <p className="mb-5 text-lg font-bold">Contato</p>
             <ul className="space-y-3 text-sm">
               <li>
-                <a className={link} href="mailto:contato@neryassessoria.com.br">
+                <a className={link} href={`mailto:${EMAIL}`}>
                   <Mail className="size-4" aria-hidden="true" />
-                  contato@neryassessoria.com.br
+                  {EMAIL}
                 </a>
               </li>
               <li>
@@ -101,13 +92,13 @@ export default function Footer() {
                   rel="noopener noreferrer"
                 >
                   <MessageCircle className="size-4" aria-hidden="true" />
-                  WhatsApp (31) 99656-9568
+                  WhatsApp {PHONE_DISPLAY}
                 </a>
               </li>
               <li>
                 <a
                   className={link}
-                  href="https://maps.app.goo.gl/gxzx7pBsJGkiKbvG8"
+                  href={MAPS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                 >

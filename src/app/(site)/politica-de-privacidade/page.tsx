@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
           protegemos suas informações ao acessar nosso site.
         </p>
 
-        <h2 className="font-bold text-xl text-primary">
+        <h2 className="font-bold text-xl text-brand-deep">
           1. Coleta de informações
         </h2>
         <p>
@@ -33,7 +33,7 @@ export default function PrivacyPolicyPage() {
           cookies e ferramentas de análise.
         </p>
 
-        <h2 className="font-bold text-xl text-primary">
+        <h2 className="font-bold text-xl text-brand-deep">
           2. Uso das informações
         </h2>
         <p>
@@ -42,7 +42,7 @@ export default function PrivacyPolicyPage() {
           navegação e cumprir obrigações legais.
         </p>
 
-        <h2 className="font-bold text-xl text-primary">
+        <h2 className="font-bold text-xl text-brand-deep">
           3. Compartilhamento de dados
         </h2>
         <p>
@@ -51,7 +51,7 @@ export default function PrivacyPolicyPage() {
           autorização do usuário.
         </p>
 
-        <h2 className="font-bold text-xl text-primary">
+        <h2 className="font-bold text-xl text-brand-deep">
           4. Armazenamento e segurança
         </h2>
         <p>
@@ -59,13 +59,13 @@ export default function PrivacyPolicyPage() {
           contra acesso não autorizado, perda ou uso indevido.
         </p>
 
-        <h2 className="font-bold text-xl text-primary">5. Cookies</h2>
+        <h2 className="font-bold text-xl text-brand-deep">5. Cookies</h2>
         <p>
           Utilizamos cookies para melhorar a navegação e entender como os
           usuários interagem com o site.
         </p>
 
-        <h2 className="font-bold text-xl text-primary">
+        <h2 className="font-bold text-xl text-brand-deep">
           6. Direitos do usuário
         </h2>
         <p>
@@ -73,7 +73,7 @@ export default function PrivacyPolicyPage() {
           pessoais a qualquer momento.
         </p>
 
-        <h2 className="font-bold text-xl text-primary">7. Contato</h2>
+        <h2 className="font-bold text-xl text-brand-deep">7. Contato</h2>
         <p>
           Em caso de dúvidas sobre esta Política de Privacidade, entre em
           contato pelo e-mail <strong>contato@neryassessoria.com.br</strong>.

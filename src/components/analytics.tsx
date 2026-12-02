@@ -43,8 +43,7 @@ export default function Analytics() {
         'a[href^="https://wa.me/"]',
       );
       if (!link) return;
-      const origin =
-        link.dataset.origin ?? link.closest("[id]")?.id ?? "desconhecido";
+      const origin = link.dataset.origin ?? "desconhecido";
       trackEvent("whatsapp_click", { origin, page: window.location.pathname });
     }
     document.addEventListener("click", onClick);

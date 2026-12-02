@@ -75,12 +75,10 @@ export const spaceGallery: MediaItem[] = [
   { id: "space-3", kind: "image", aspect: "4/3", alt: "", placeholder: "Foto do espaço" },
 ];
 
+export type ResolvedMedia = { src?: string; poster?: string; srcSet?: string };
+
 /** Resolve as URLs finais (Cloudinary ou src/poster diretos). */
-export function resolveMedia(item: MediaItem): {
-  src?: string;
-  poster?: string;
-  srcSet?: string;
-} {
+export function resolveMedia(item: MediaItem): ResolvedMedia {
   if (item.cloudinary) {
     if (!cloudinaryEnabled()) return {};
     const id = item.cloudinary.publicId;
@@ -95,12 +93,18 @@ export function resolveMedia(item: MediaItem): {
   return { src: item.src, poster: item.poster };
 }
 
+const covers = (scope: MediaAuthorization["scope"], kind: "rosto" | "logo") =>
+  scope === "geral" || scope === "rosto-e-logo" || scope === kind;
+
 /** Um item só vai ao ar se tiver tudo o que a regra exige. */
-export function isPublishable(item: MediaItem): boolean {
-  const r = resolveMedia(item);
-  if (!r.src || !item.alt.trim() || !item.credit || !item.authorization) return false;
-  if (item.kind === "video" && !r.poster) return false;
-  if (item.showsFaces && !/rosto/.test(item.authorization.scope) && item.authorization.scope !== "geral") return false;
-  if (item.showsLogos && !/logo/.test(item.authorization.scope) && item.authorization.scope !== "geral") return false;
+export function isPublishable(
+  item: MediaItem,
+  resolved: ResolvedMedia = resolveMedia(item),
+): boolean {
+  const auth = item.authorization;
+  if (!resolved.src || !item.alt.trim() || !item.credit || !auth) return false;
+  if (item.kind === "video" && !resolved.poster) return false;
+  if (item.showsFaces && !covers(auth.scope, "rosto")) return false;
+  if (item.showsLogos && !covers(auth.scope, "logo")) return false;
   return true;
 }

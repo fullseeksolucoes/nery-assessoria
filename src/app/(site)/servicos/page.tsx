@@ -33,7 +33,6 @@ export default function ServicesPage() {
       />
       <MethodSteps />
       <WorkSection
-        title="Exemplos de trabalho"
         intro="Conteúdos produzidos para clientes, no formato em que são publicados."
       />
       <ConversionSection />

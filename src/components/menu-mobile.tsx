@@ -6,15 +6,9 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Button from "./button";
-import { WHATSAPP_DEFAULT } from "@/content/site";
+import { WHATSAPP_DEFAULT, navItems } from "@/content/site";
 
-const links = [
-  { href: "/", label: "Início" },
-  { href: "/servicos", label: "Serviços" },
-  { href: "/sobre", label: "Sobre" },
-  { href: "/depoimentos", label: "Depoimentos" },
-  { href: "/contato", label: "Contato" },
-];
+const links = [{ href: "/", label: "Início" }, ...navItems];
 
 export function MobileMenu() {
   const [open, setOpen] = useState(false);

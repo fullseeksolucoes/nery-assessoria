@@ -17,14 +17,14 @@ export default function TermsOfServicePage() {
           concorda com os termos e condições descritos abaixo.
         </p>
 
-        <h2 className="font-bold text-xl text-primary">1. Uso do site</h2>
+        <h2 className="font-bold text-xl text-brand-deep">1. Uso do site</h2>
         <p>
           O conteúdo deste site tem caráter informativo e institucional, com o
           objetivo de apresentar os serviços oferecidos pela Nery Assessoria
           Marketing.
         </p>
 
-        <h2 className="font-bold text-xl text-primary">
+        <h2 className="font-bold text-xl text-brand-deep">
           2. Propriedade intelectual
         </h2>
         <p>
@@ -33,7 +33,7 @@ export default function TermsOfServicePage() {
           a reprodução sem autorização prévia.
         </p>
 
-        <h2 className="font-bold text-xl text-primary">
+        <h2 className="font-bold text-xl text-brand-deep">
           3. Serviços apresentados
         </h2>
         <p>
@@ -42,7 +42,7 @@ export default function TermsOfServicePage() {
           formal.
         </p>
 
-        <h2 className="font-bold text-xl text-primary">
+        <h2 className="font-bold text-xl text-brand-deep">
           4. Limitação de responsabilidade
         </h2>
         <p>
@@ -50,13 +50,13 @@ export default function TermsOfServicePage() {
           com base nas informações do site ou por eventuais falhas técnicas.
         </p>
 
-        <h2 className="font-bold text-xl text-primary">5. Links externos</h2>
+        <h2 className="font-bold text-xl text-brand-deep">5. Links externos</h2>
         <p>
           O site pode conter links para sites de terceiros. Não nos
           responsabilizamos pelo conteúdo ou políticas desses sites.
         </p>
 
-        <h2 className="font-bold text-xl text-primary">
+        <h2 className="font-bold text-xl text-brand-deep">
           6. Alterações dos termos
         </h2>
         <p>
@@ -64,7 +64,7 @@ export default function TermsOfServicePage() {
           contínuo do site implica aceitação das versões atualizadas.
         </p>
 
-        <h2 className="font-bold text-xl text-primary">7. Contato</h2>
+        <h2 className="font-bold text-xl text-brand-deep">7. Contato</h2>
         <p>
           Para dúvidas relacionadas a estes Termos, entre em contato pelo e-mail{" "}
           <strong>contato@neryassessoria.com.br</strong>.

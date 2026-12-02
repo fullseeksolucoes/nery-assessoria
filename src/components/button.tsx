@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Loader2 } from "lucide-react";
 
-type ButtonVariant = "primary" | "secondary" | "ghost" | "outline" | "light";
+type ButtonVariant = "primary" | "secondary" | "ghost";
 
 interface ButtonProps {
   children: React.ReactNode;
@@ -10,15 +10,11 @@ interface ButtonProps {
   onDark?: boolean;
   size?: "sm" | "md";
   href?: string;
-  target?: string;
-  rel?: string;
   className?: string;
-  ariaLabel?: string;
   /** Origem do clique, enviada no evento whatsapp_click (ex.: "hero"). */
   origin?: string;
   /** Modo botão (sem href). */
   type?: "button" | "submit";
-  disabled?: boolean;
   loading?: boolean;
   onClick?: React.MouseEventHandler<HTMLElement>;
 }
@@ -35,14 +31,11 @@ const sizes = {
 } as const;
 
 function styles(variant: ButtonVariant, onDark: boolean) {
-  const v = variant === "outline" ? "secondary" : variant;
-  if (v === "light")
-    return "bg-white text-brand hover:bg-wash focus-visible:outline-white";
-  if (v === "primary")
+  if (variant === "primary")
     return onDark
       ? "bg-marker text-ink hover:brightness-95 focus-visible:outline-white"
       : "bg-brand text-white hover:bg-brand-deep focus-visible:outline-brand";
-  if (v === "secondary")
+  if (variant === "secondary")
     return onDark
       ? "border border-white/50 text-paper hover:bg-white/10 focus-visible:outline-white"
       : "border border-line-strong text-ink hover:bg-white focus-visible:outline-brand";
@@ -57,40 +50,24 @@ export default function Button({
   onDark = false,
   size = "md",
   href,
-  target,
-  rel,
   className = "",
-  ariaLabel,
   origin,
   type = "button",
-  disabled,
   loading,
   onClick,
 }: ButtonProps) {
+  // O link de texto (ghost) não leva o preenchimento lateral do botão.
   const pad = variant === "ghost" ? "min-h-10 text-base" : sizes[size];
   const cls = `${base} ${pad} ${styles(variant, onDark)} ${className}`;
-  const inactive = disabled || loading;
 
   if (href) {
-    const external = /^https?:\/\//.test(href);
-    const props = {
-      className: cls,
-      "aria-label": ariaLabel,
-      "aria-disabled": inactive || undefined,
-      "data-origin": origin,
-      onClick,
-    };
-    return external ? (
-      <a
-        href={href}
-        target={target ?? "_blank"}
-        rel={rel ?? "noopener noreferrer"}
-        {...props}
-      >
+    const props = { className: cls, "data-origin": origin, onClick };
+    return /^https?:\/\//.test(href) ? (
+      <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
         {children}
       </a>
     ) : (
-      <Link href={href} target={target} rel={rel} {...props}>
+      <Link href={href} {...props}>
         {children}
       </Link>
     );
@@ -100,12 +77,13 @@ export default function Button({
     <button
       type={type}
       className={cls}
-      aria-label={ariaLabel}
       aria-busy={loading || undefined}
-      disabled={inactive}
+      disabled={loading}
       onClick={onClick}
     >
-      {loading && <Loader2 className="size-4 motion-safe:animate-spin" aria-hidden="true" />}
+      {loading && (
+        <Loader2 className="size-4 motion-safe:animate-spin" aria-hidden="true" />
+      )}
       {children}
     </button>
   );

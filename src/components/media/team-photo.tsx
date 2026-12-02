@@ -1,7 +1,8 @@
-import { teamPhoto, type MediaItem } from "@/content/media";
+import { teamPhoto } from "@/content/media";
 import Media from "./media";
 
-export default function TeamPhoto({ item = teamPhoto }: { item?: MediaItem }) {
+export default function TeamPhoto() {
+  const item = teamPhoto;
   return (
     <figure>
       <Media
