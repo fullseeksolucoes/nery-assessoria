@@ -1,6 +1,5 @@
 import Footer from "@/components/footer";
 import Header from "@/components/header";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export default function SiteLayout({
   children,
@@ -21,7 +20,6 @@ export default function SiteLayout({
         {children}
       </main>
       <Footer />
-      <SpeedInsights />
     </>
   );
 }

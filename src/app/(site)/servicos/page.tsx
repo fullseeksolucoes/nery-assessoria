@@ -5,15 +5,11 @@ import PageHero from "@/components/page-hero";
 import ServicesList from "@/components/home/services-list";
 import WorkSection from "@/components/work-section";
 import { servicesJsonLd, toJsonLd } from "@/lib/jsonld";
+import { pages } from "@/content/seo";
 import { pageMetadata } from "@/lib/seo";
 import { Metadata } from "next";
 
-export const metadata: Metadata = pageMetadata({
-  path: "/servicos",
-  title: "Serviços de marketing para Instagram",
-  description:
-    "Gestão de Instagram, conteúdo, gravação no local, postagens, stories e tráfego pago para empresas. Veja o que a Nery Assessoria faz.",
-});
+export const metadata: Metadata = pageMetadata(pages.servicos);
 
 export default function ServicesPage() {
   return (

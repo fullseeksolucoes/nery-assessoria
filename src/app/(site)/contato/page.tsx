@@ -4,15 +4,11 @@ import ContactMap from "@/components/contact-map";
 import PageHero from "@/components/page-hero";
 import PartnerCompanies from "@/components/partner-companies";
 import Section from "@/components/section";
+import { pages } from "@/content/seo";
 import { pageMetadata } from "@/lib/seo";
 import { Metadata } from "next";
 
-export const metadata: Metadata = pageMetadata({
-  path: "/contato",
-  title: "Solicite um orçamento de marketing",
-  description:
-    "Peça um orçamento de marketing para a sua empresa. Fale com a Nery Assessoria pelo formulário, por e-mail ou pelo WhatsApp.",
-});
+export const metadata: Metadata = pageMetadata(pages.contato);
 
 export default function ContactPage() {
   return (

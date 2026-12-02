@@ -30,7 +30,12 @@ export default function Hero() {
             <Button href="/contato" onDark>
               Solicitar orçamento
             </Button>
-            <Button href={WHATSAPP_DEFAULT} variant="secondary" onDark>
+            <Button
+              href={WHATSAPP_DEFAULT}
+              variant="secondary"
+              onDark
+              origin="hero"
+            >
               Falar no WhatsApp
             </Button>
           </div>

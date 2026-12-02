@@ -14,6 +14,8 @@ interface ButtonProps {
   rel?: string;
   className?: string;
   ariaLabel?: string;
+  /** Origem do clique, enviada no evento whatsapp_click (ex.: "hero"). */
+  origin?: string;
   /** Modo botão (sem href). */
   type?: "button" | "submit";
   disabled?: boolean;
@@ -59,6 +61,7 @@ export default function Button({
   rel,
   className = "",
   ariaLabel,
+  origin,
   type = "button",
   disabled,
   loading,
@@ -74,6 +77,7 @@ export default function Button({
       className: cls,
       "aria-label": ariaLabel,
       "aria-disabled": inactive || undefined,
+      "data-origin": origin,
       onClick,
     };
     return external ? (

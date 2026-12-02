@@ -74,6 +74,7 @@ export function MobileMenu() {
               href={WHATSAPP_DEFAULT}
               variant="secondary"
               className="w-full"
+              origin="menu-mobile"
             >
               Falar no WhatsApp
             </Button>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Facebook, Instagram, Mail, MapPin, MessageCircle } from "lucide-react";
 import Container from "./container";
+import CookiePreferences from "./cookie-preferences";
 import Logo from "./logo";
 import { WHATSAPP_DEFAULT } from "@/content/site";
 
@@ -95,6 +96,7 @@ export default function Footer() {
                 <a
                   className={link}
                   href={WHATSAPP_DEFAULT}
+                  data-origin="rodape"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -137,6 +139,7 @@ export default function Footer() {
             <Link href="/termos-de-servico" className={link}>
               Termos de serviço
             </Link>
+            <CookiePreferences className={`${link} cursor-pointer`} />
           </nav>
         </div>
       </Container>

@@ -1,12 +1,8 @@
+import { pages } from "@/content/seo";
 import { pageMetadata } from "@/lib/seo";
 import { Metadata } from "next";
 
-export const metadata: Metadata = pageMetadata({
-  path: "/termos-de-servico",
-  title: "Termos de Serviço",
-  description:
-    "Conheça os termos e condições para utilização dos serviços e do site da Nery Assessoria.",
-});
+export const metadata: Metadata = pageMetadata(pages.termos);
 
 export default function TermsOfServicePage() {
   return (

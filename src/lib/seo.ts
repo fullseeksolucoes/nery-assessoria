@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { PageSeo } from "@/content/seo";
 
 export const SITE_URL = "https://www.neryassessoria.com.br";
 export const SITE_NAME = "Nery Assessoria";
@@ -11,24 +12,13 @@ const OG_IMAGE = {
   alt: "Nery Assessoria Marketing: gravação, postagens e tráfego pago para empresas",
 };
 
-interface PageMetadataInput {
-  /** Caminho canônico, ex.: "/sobre". */
-  path: string;
-  /** Título sem a marca (o template acrescenta " | Nery Assessoria"). */
-  title: string;
-  /** Até ~155 caracteres. */
-  description: string;
-  /** Use na home: título completo, sem template. */
-  absoluteTitle?: string;
-}
-
 /** Title, description, canonical, Open Graph e Twitter coerentes entre si. */
 export function pageMetadata({
   path,
   title,
-  description,
   absoluteTitle,
-}: PageMetadataInput): Metadata {
+  description,
+}: PageSeo): Metadata {
   const fullTitle = absoluteTitle ?? `${title} | ${SITE_NAME}`;
   return {
     title: absoluteTitle ? { absolute: absoluteTitle } : title,

@@ -1,37 +1,66 @@
 "use client";
 
+import { useId, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ContactFormData, contactSchema } from "@/lib/contact-schema";
-import { useId, useState } from "react";
-import { Checkbox } from "./checkbox";
-import Button from "./button";
 import { phoneMask } from "@/lib/phone-mask";
-import { toast } from "react-toastify";
-import { useRouter } from "next/navigation";
+import { trackEvent } from "@/lib/analytics";
+import Button from "./button";
+import { Checkbox } from "./checkbox";
+
+const inputBase =
+  "block w-full rounded-(--radius-control) border bg-white px-4 py-3 text-base text-ink placeholder:text-ink-soft focus-visible:outline-2 focus-visible:outline-offset-0 transition-colors";
+const inputOk = `${inputBase} border-line-strong focus-visible:border-brand focus-visible:outline-brand`;
+const inputError = `${inputBase} border-red-700 focus-visible:outline-red-700`;
+
+const labelClass = "text-sm font-semibold text-ink";
+
+/**
+ * Erros de campo ficam ligados ao input por aria-describedby e só existem
+ * quando há erro; o foco vai para o primeiro campo inválido no envio, então o
+ * leitor de tela anuncia o erro uma única vez. Sem aria-live nos campos.
+ */
+function FieldError({ id, message }: { id: string; message?: string }) {
+  return (
+    <div className="min-h-5">
+      {message && (
+        <p id={id} className="text-sm text-red-700">
+          {message}
+        </p>
+      )}
+    </div>
+  );
+}
 
 export default function ContactForm() {
   const router = useRouter();
-  const [status, setStatus] = useState<"idle" | "loading">("idle");
-  const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const formId = useId();
+  const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
+  const [serverError, setServerError] = useState("");
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
+  const [privacyError, setPrivacyError] = useState(false);
 
   const {
     register,
     handleSubmit,
-    reset,
     formState: { errors },
-  } = useForm<ContactFormData>({
-    resolver: zodResolver(contactSchema),
-  });
+  } = useForm<ContactFormData>({ resolver: zodResolver(contactSchema) });
+
+  const id = (name: string) => `${formId}-${name}`;
+  const describe = (name: keyof ContactFormData) =>
+    errors[name] ? `${id(name)}-error` : undefined;
 
   async function onSubmit(data: ContactFormData) {
     if (!privacyAccepted) {
-      toast.error("Você precisa aceitar a Política de Privacidade");
+      setPrivacyError(true);
+      document.getElementById(id("privacy"))?.focus();
       return;
     }
 
     setStatus("loading");
+    setServerError("");
 
     try {
       const res = await fetch("/api/contact", {
@@ -40,228 +69,214 @@ export default function ContactForm() {
         body: JSON.stringify(data),
       });
 
-      if (!res.ok) throw new Error();
+      if (!res.ok) {
+        const body = (await res.json().catch(() => null)) as {
+          message?: string;
+        } | null;
+        throw new Error(
+          res.status === 429
+            ? "Muitas tentativas. Aguarde alguns minutos e tente de novo."
+            : (body?.message ?? ""),
+        );
+      }
 
-      toast.success("Mensagem enviada com sucesso");
-
-      reset();
-      setPrivacyAccepted(false);
-      setStatus("idle");
-
-      setTimeout(() => {
-        router.push("/obrigado");
-      }, 1200);
-    } catch {
-      toast.error("Erro ao enviar. Tente novamente");
-      setStatus("idle");
+      trackEvent("form_submit", { form: "contato" });
+      router.push("/obrigado");
+    } catch (error) {
+      setServerError(
+        error instanceof Error && error.message
+          ? error.message
+          : "Não foi possível enviar. Tente de novo ou chame no WhatsApp.",
+      );
+      setStatus("error");
     }
   }
 
-  const inputClasses =
-    "block w-full rounded-(--radius-control) border border-line-strong bg-white px-4 py-3 text-base text-ink placeholder:text-ink-soft focus-visible:border-brand focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand transition-colors";
-
-  const errorInputClasses =
-    "block w-full rounded-(--radius-control) border border-red-700 bg-white px-4 py-3 text-base text-ink placeholder:text-ink-soft focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-red-700 transition-colors";
-
   return (
-    <div className="relative">
-      <div className="rounded-(--radius-frame) border border-line bg-white p-6 lg:p-10">
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          className="space-y-4"
-          aria-label="Formulário de contato"
-          noValidate
-        >
-          {/* Honeypot - campo invisível para bots */}
-          <input
-            type="text"
-            className="hidden"
-            {...register("honeypot")}
-            tabIndex={-1}
-            autoComplete="off"
-            aria-hidden="true"
-          />
+    <div className="rounded-(--radius-frame) border border-line bg-white p-6 lg:p-10">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="space-y-2"
+        aria-label="Formulário de contato"
+        noValidate
+      >
+        {/* Honeypot: campo escondido para bots */}
+        <input
+          type="text"
+          className="hidden"
+          {...register("honeypot")}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+        />
 
-          {/* Nome + Email */}
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-1">
-              <label
-                htmlFor={`${formId}-name`}
-                className="text-sm font-semibold text-foreground"
-              >
-                Nome completo <span className="text-sm text-red-700">*</span>
-              </label>
-              <input
-                id={`${formId}-name`}
-                {...register("name")}
-                placeholder="Seu nome"
-                className={errors.name ? errorInputClasses : inputClasses}
-                aria-required="true"
-                aria-invalid={errors.name ? "true" : "false"}
-                aria-describedby={
-                  errors.name ? `${formId}-name-error` : undefined
-                }
-                autoComplete="name"
-              />
-              <p
-                id={`${formId}-name-error`}
-                className="text-sm text-red-700 min-h-4"
-                role="alert"
-                aria-live="polite"
-              >
-                {errors.name?.message ?? "\u00A0"}
-              </p>
-            </div>
-
-            <div className="space-y-1">
-              <label
-                htmlFor={`${formId}-email`}
-                className="text-sm font-semibold text-foreground"
-              >
-                Email profissional{" "}
-                <span className="text-sm text-red-700">*</span>
-              </label>
-              <input
-                id={`${formId}-email`}
-                {...register("email")}
-                placeholder="email@empresa.com"
-                type="email"
-                className={errors.email ? errorInputClasses : inputClasses}
-                aria-required="true"
-                aria-invalid={errors.email ? "true" : "false"}
-                aria-describedby={
-                  errors.email ? `${formId}-email-error` : undefined
-                }
-                autoComplete="email"
-              />
-              <p
-                id={`${formId}-email-error`}
-                className="text-sm text-red-700 min-h-4"
-                role="alert"
-                aria-live="polite"
-              >
-                {errors.email?.message ?? "\u00A0"}
-              </p>
-            </div>
-          </div>
-
-          {/* Empresa */}
+        <div className="grid gap-x-4 gap-y-2 sm:grid-cols-2">
           <div className="space-y-1">
-            <label
-              htmlFor={`${formId}-company`}
-              className="text-sm font-semibold text-foreground"
-            >
-              Empresa / Organização{" "}
-              <span className="text-sm text-red-700">*</span>
+            <label htmlFor={id("name")} className={labelClass}>
+              Nome completo{" "}
+              <span aria-hidden="true" className="text-red-700">
+                *
+              </span>
             </label>
             <input
-              id={`${formId}-company`}
-              {...register("company")}
-              placeholder="Nome da sua empresa"
-              className={errors.company ? errorInputClasses : inputClasses}
-              aria-invalid={errors.company ? "true" : "false"}
-              aria-describedby={
-                errors.company ? `${formId}-company-error` : undefined
-              }
-              autoComplete="organization"
-            />
-            <p
-              id={`${formId}-company-error`}
-              className="text-sm text-red-700 min-h-4"
-              role="alert"
-              aria-live="polite"
-            >
-              {errors.company?.message ?? "\u00A0"}
-            </p>
-          </div>
-
-          {/* Telefone */}
-          <div className="space-y-1">
-            <label
-              htmlFor={`${formId}-phone`}
-              className="text-sm font-semibold text-foreground"
-            >
-              Telefone / WhatsApp{" "}
-              <span className="text-sm text-red-700">*</span>
-            </label>
-            <input
-              id={`${formId}-phone`}
-              {...register("phone", {
-                onChange: (e) => {
-                  e.target.value = phoneMask(e.target.value);
-                },
-              })}
-              placeholder="(31) 99999-9999"
-              className={errors.phone ? errorInputClasses : inputClasses}
+              id={id("name")}
+              {...register("name")}
+              placeholder="Seu nome"
+              className={errors.name ? inputError : inputOk}
               aria-required="true"
-              aria-invalid={errors.phone ? "true" : "false"}
-              aria-describedby={
-                errors.phone ? `${formId}-phone-error` : undefined
-              }
-              autoComplete="tel"
-              inputMode="tel"
+              aria-invalid={errors.name ? "true" : undefined}
+              aria-describedby={describe("name")}
+              autoComplete="name"
             />
-            <p
-              id={`${formId}-phone-error`}
-              className="text-sm text-red-700 min-h-4"
-              role="alert"
-              aria-live="polite"
-            >
-              {errors.phone?.message ?? "\u00A0"}
-            </p>
+            <FieldError id={id("name-error")} message={errors.name?.message} />
           </div>
 
-          {/* Mensagem */}
           <div className="space-y-1">
-            <label
-              htmlFor={`${formId}-message`}
-              className="text-sm font-semibold text-foreground"
-            >
-              Como podemos ajudar?
+            <label htmlFor={id("email")} className={labelClass}>
+              Email profissional{" "}
+              <span aria-hidden="true" className="text-red-700">
+                *
+              </span>
             </label>
-            <textarea
-              id={`${formId}-message`}
-              {...register("message")}
-              rows={4}
-              placeholder="Conte-nos sobre seus objetivos e desafios..."
-              className={`${inputClasses} resize-none`}
+            <input
+              id={id("email")}
+              {...register("email")}
+              type="email"
+              placeholder="email@empresa.com"
+              className={errors.email ? inputError : inputOk}
+              aria-required="true"
+              aria-invalid={errors.email ? "true" : undefined}
+              aria-describedby={describe("email")}
+              autoComplete="email"
+            />
+            <FieldError
+              id={id("email-error")}
+              message={errors.email?.message}
             />
           </div>
+        </div>
 
-          {/* Checkbox de privacidade */}
-          <div className="flex items-start gap-3">
-            <Checkbox
-              id="privacy"
-              checked={privacyAccepted}
-              onChange={setPrivacyAccepted}
-              label={
-                <>
-                  Ao enviar, você concorda com nossa{" "}
-                  <a
-                    href="/politica-de-privacidade"
-                    className="rounded-sm font-semibold text-brand underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Política de Privacidade
-                  </a>
-                  .
-                </>
-              }
-            />
+        <div className="space-y-1">
+          <label htmlFor={id("company")} className={labelClass}>
+            Empresa / Organização{" "}
+            <span aria-hidden="true" className="text-red-700">
+              *
+            </span>
+          </label>
+          <input
+            id={id("company")}
+            {...register("company")}
+            placeholder="Nome da sua empresa"
+            className={errors.company ? inputError : inputOk}
+            aria-required="true"
+            aria-invalid={errors.company ? "true" : undefined}
+            aria-describedby={describe("company")}
+            autoComplete="organization"
+          />
+          <FieldError
+            id={id("company-error")}
+            message={errors.company?.message}
+          />
+        </div>
+
+        <div className="space-y-1">
+          <label htmlFor={id("phone")} className={labelClass}>
+            Telefone / WhatsApp{" "}
+            <span aria-hidden="true" className="text-red-700">
+              *
+            </span>
+          </label>
+          <input
+            id={id("phone")}
+            {...register("phone", {
+              onChange: (e) => {
+                e.target.value = phoneMask(e.target.value);
+              },
+            })}
+            placeholder="(31) 99999-9999"
+            className={errors.phone ? inputError : inputOk}
+            aria-required="true"
+            aria-invalid={errors.phone ? "true" : undefined}
+            aria-describedby={describe("phone")}
+            autoComplete="tel"
+            inputMode="tel"
+          />
+          <FieldError
+            id={id("phone-error")}
+            message={errors.phone?.message}
+          />
+        </div>
+
+        <div className="space-y-1">
+          <label htmlFor={id("message")} className={labelClass}>
+            Como podemos ajudar?
+          </label>
+          <textarea
+            id={id("message")}
+            {...register("message")}
+            rows={4}
+            placeholder="Conte-nos sobre seus objetivos e desafios..."
+            className={`${errors.message ? inputError : inputOk} resize-none`}
+            aria-invalid={errors.message ? "true" : undefined}
+            aria-describedby={describe("message")}
+          />
+          <FieldError
+            id={id("message-error")}
+            message={errors.message?.message}
+          />
+        </div>
+
+        <div className="space-y-1 pt-2">
+          <Checkbox
+            id={id("privacy")}
+            checked={privacyAccepted}
+            onChange={(v) => {
+              setPrivacyAccepted(v);
+              if (v) setPrivacyError(false);
+            }}
+            invalid={privacyError}
+            errorId={id("privacy-error")}
+            label={
+              <>
+                Ao enviar, você concorda com nossa{" "}
+                <a
+                  href="/politica-de-privacidade"
+                  className="rounded-sm font-semibold text-brand underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Política de Privacidade
+                </a>
+                .
+              </>
+            }
+          />
+          <div className="min-h-5">
+            {privacyError && (
+              <p id={id("privacy-error")} className="text-sm text-red-700">
+                Marque a caixa para concordar com a Política de Privacidade.
+              </p>
+            )}
           </div>
+        </div>
 
-          {/* Botão */}
-          <Button
-            type="submit"
-            className="w-full"
-            loading={status === "loading"}
-            disabled={!privacyAccepted}
-          >
-            {status === "loading" ? "Enviando..." : "Enviar mensagem"}
-          </Button>
-        </form>
-      </div>
+        <Button
+          type="submit"
+          className="w-full"
+          loading={status === "loading"}
+        >
+          {status === "loading" ? "Enviando..." : "Enviar mensagem"}
+        </Button>
+
+        {/* Erro de envio: único aviso do formulário que usa role="alert" */}
+        <div className="min-h-5 pt-2">
+          {status === "error" && (
+            <p role="alert" className="text-sm font-semibold text-red-700">
+              {serverError}
+            </p>
+          )}
+        </div>
+      </form>
     </div>
   );
 }

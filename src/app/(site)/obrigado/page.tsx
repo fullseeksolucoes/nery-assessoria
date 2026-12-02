@@ -33,6 +33,7 @@ export default function ObrigadoPage() {
               "Oi, acabei de enviar uma mensagem pelo site e gostaria de falar com vocês.",
             )}
             variant="secondary"
+            origin="obrigado"
           >
             Falar pelo WhatsApp
           </Button>

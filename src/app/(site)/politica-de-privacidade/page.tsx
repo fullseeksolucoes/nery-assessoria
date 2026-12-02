@@ -1,12 +1,8 @@
+import { pages } from "@/content/seo";
 import { pageMetadata } from "@/lib/seo";
 import { Metadata } from "next";
 
-export const metadata: Metadata = pageMetadata({
-  path: "/politica-de-privacidade",
-  title: "Política de Privacidade",
-  description:
-    "Entenda como coletamos, usamos e protegemos seus dados ao utilizar o site da Nery Assessoria.",
-});
+export const metadata: Metadata = pageMetadata(pages.privacidade);
 
 export default function PrivacyPolicyPage() {
   return (
