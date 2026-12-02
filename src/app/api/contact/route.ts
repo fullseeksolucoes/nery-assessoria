@@ -41,15 +41,21 @@ export async function POST(req: Request) {
       );
     }
 
-    const body = JSON.parse(raw);
+    const body: unknown = JSON.parse(raw);
+    if (typeof body !== "object" || body === null || Array.isArray(body)) {
+      return NextResponse.json(
+        { success: false, message: "Dados inválidos" },
+        { status: 400 },
+      );
+    }
 
-    if (body.honeypot) {
+    if ((body as { honeypot?: unknown }).honeypot) {
       return NextResponse.json({ success: true });
     }
 
     const data = contactSchema.parse(body);
 
-    await resend.emails.send({
+    const { error: sendError } = await resend.emails.send({
       from: "Nery Assessoria <naoresponder@neryassessoria.com.br>",
       to: ["contato@neryassessoria.com.br"],
       replyTo: data.email,
@@ -111,6 +117,16 @@ export async function POST(req: Request) {
 </body>
 </html>`,
     });
+
+    // O SDK do Resend devolve { error } em vez de lançar exceção: sem checar,
+    // um domínio/chave inválido perderia o lead em silêncio.
+    if (sendError) {
+      console.error("Resend recusou o envio:", sendError.name, sendError.message);
+      return NextResponse.json(
+        { success: false, message: "Erro ao enviar mensagem" },
+        { status: 500 },
+      );
+    }
 
     return NextResponse.json({ success: true });
   } catch (error: unknown) {

@@ -1,13 +1,14 @@
 import { ImageIcon } from "lucide-react";
-import type { MediaItem } from "@/content/media";
+import { resolveMedia, type MediaItem } from "@/content/media";
 
 function missing(item: MediaItem): string[] {
   const out: string[] = [];
-  if (!item.src) out.push("arquivo");
+  const resolved = resolveMedia(item);
+  if (!resolved.src) out.push("arquivo");
   if (!item.alt.trim()) out.push("descrição (alt)");
   if (!item.credit) out.push("crédito");
   if (!item.authorization) out.push("autorização");
-  if (item.kind === "video" && !item.poster) out.push("capa (poster)");
+  if (item.kind === "video" && !resolved.poster) out.push("capa (poster)");
   return out;
 }
 

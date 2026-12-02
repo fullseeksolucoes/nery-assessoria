@@ -13,7 +13,7 @@ const areaServed = [
 
 /** Serializa para <script type="application/ld+json"> sem permitir "</script>". */
 export const toJsonLd = (data: unknown) =>
-  JSON.stringify(data).replace(/</g, "\u003c");
+  JSON.stringify(data).replace(/</g, "\\u003c");
 
 /**
  * Dados institucionais. Só entra o que o site já publica e é verificável.

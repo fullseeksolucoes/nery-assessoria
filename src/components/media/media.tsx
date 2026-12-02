@@ -133,6 +133,7 @@ function VideoLayer({
   const resolved = resolveMedia(item);
   const ref = useRef<HTMLVideoElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
+  const visible = useRef(false);
   const [armed, setArmed] = useState(false);
   const [playing, setPlaying] = useState(false);
   const reduced = usePrefersReducedMotion();
@@ -143,12 +144,12 @@ function VideoLayer({
     if (!el || reduced) return;
     const io = new IntersectionObserver(
       ([entry]) => {
-        const v = ref.current;
+        visible.current = entry.isIntersecting;
         if (entry.isIntersecting) {
           setArmed(true);
-          v?.play().catch(() => {});
+          ref.current?.play().catch(() => {});
         } else {
-          v?.pause();
+          ref.current?.pause();
         }
       },
       { threshold: 0.5 },
@@ -156,6 +157,13 @@ function VideoLayer({
     io.observe(el);
     return () => io.disconnect();
   }, [reduced]);
+
+  // Na primeira vez, o <video> só recebe o src depois de armed: toca então.
+  useEffect(() => {
+    if (armed && visible.current && !reduced) {
+      ref.current?.play().catch(() => {});
+    }
+  }, [armed, reduced]);
 
   function toggle() {
     const v = ref.current;

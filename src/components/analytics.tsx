@@ -6,6 +6,20 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GA_ID, trackEvent } from "@/lib/analytics";
 import { useConsent } from "@/lib/consent";
 
+/** Apaga os cookies do GA4 (_ga e _ga_<ID>) no host e no domínio pai. */
+function clearGaCookies(id: string) {
+  const names = ["_ga", `_ga_${id.replace("G-", "")}`];
+  const parts = window.location.hostname.split(".");
+  const domains = [window.location.hostname];
+  if (parts.length > 2) domains.push(`.${parts.slice(-2).join(".")}`, `.${parts.slice(-3).join(".")}`);
+  for (const name of names) {
+    for (const d of domains) {
+      document.cookie = `${name}=; Max-Age=0; path=/; domain=${d}`;
+    }
+    document.cookie = `${name}=; Max-Age=0; path=/`;
+  }
+}
+
 /**
  * Carrega scripts de terceiros SOMENTE depois do consentimento:
  * GA4 (via next/script) e Vercel Speed Insights. Também escuta cliques em
@@ -20,7 +34,8 @@ export default function Analytics() {
     // Se o consentimento for retirado depois de carregado, para de coletar.
     (window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] =
       !granted;
-  }, [granted]);
+    if (consent === "denied" || consent === "unset") clearGaCookies(GA_ID);
+  }, [granted, consent]);
 
   useEffect(() => {
     function onClick(e: MouseEvent) {
