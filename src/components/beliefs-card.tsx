@@ -10,7 +10,7 @@ export default function BeliefsCard({
   description,
 }: BeliefsCardProps) {
   return (
-    <div className="bg-surface-light p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
+    <div className="bg-muted p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
       <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center text-accent mb-6 group-hover:scale-110 transition-transform">
         {icon}
       </div>

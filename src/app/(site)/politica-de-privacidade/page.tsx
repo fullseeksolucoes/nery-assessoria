@@ -4,11 +4,18 @@ export const metadata: Metadata = {
   title: "Política de Privacidade",
   description:
     "Entenda como coletamos, usamos e protegemos seus dados ao utilizar o site da Nery Assessoria.",
+  alternates: { canonical: "/politica-de-privacidade" },
+  openGraph: {
+    type: "website",
+    url: "/politica-de-privacidade",
+    title: "Política de Privacidade | Nery Assessoria Marketing",
+    description: "Entenda como coletamos, usamos e protegemos seus dados ao utilizar o site da Nery Assessoria.",
+  },
 };
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
       <h1 className="font-manrope font-bold text-3xl md:text-4xl text-accent mb-8">
         Política de Privacidade
       </h1>
@@ -81,6 +88,6 @@ export default function PrivacyPolicyPage() {
           contato pelo e-mail <strong>contato@neryassessoria.com.br</strong>.
         </p>
       </div>
-    </main>
+    </div>
   );
 }

@@ -34,22 +34,6 @@ export const metadata: Metadata = {
   },
   description:
     "Assessoria de marketing focada em gestão completa do Instagram. Conteúdo estratégico, gravações profissionais e tráfego pago para empresas que buscam crescimento real.",
-  keywords: [
-    "assessoria de marketing",
-    "gestão de instagram",
-    "marketing digital",
-    "tráfego pago",
-    "criação de conteúdo",
-    "redes sociais",
-    "instagram para empresas",
-    "marketing para negócios",
-    "Sabará",
-    "Belo Horizonte",
-    "Belo Horizonte e Região",
-    "Grande BH",
-    "Região Metropolitana de Belo Horizonte",
-    "Minas Gerais",
-  ],
   authors: [{ name: "Nery Assessoria Marketing" }],
   creator: "Nery Assessoria Marketing",
   publisher: "Nery Assessoria Marketing",
@@ -91,9 +75,6 @@ export const metadata: Metadata = {
     description:
       "Assessoria de marketing focada em gestão completa do Instagram. Conteúdo estratégico, gravações profissionais e tráfego pago.",
     images: ["/logo/logo-horizontal.png"],
-  },
-  alternates: {
-    canonical: baseUrl,
   },
   category: "Marketing",
 };
@@ -183,12 +164,6 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

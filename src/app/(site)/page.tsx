@@ -9,16 +9,23 @@ export const metadata: Metadata = {
   title: "Assessoria de Marketing para Instagram",
   description:
     "Gestão completa do Instagram com estratégia, conteúdo profissional e tráfego pago para empresas que buscam resultado real.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    title: "Assessoria de Marketing para Instagram | Nery Assessoria Marketing",
+    description: "Gestão completa do Instagram com estratégia, conteúdo profissional e tráfego pago para empresas que buscam resultado real.",
+  },
 };
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background">
       <BannerHero />
       <PartnerCompanies />
       <ServicesSection />
       <OurApproach />
       <ConversionSection />
-    </main>
+    </div>
   );
 }

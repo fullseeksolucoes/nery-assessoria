@@ -11,6 +11,7 @@
 
   --font-manrope: var(--font-manrope);
   --font-inter: var(--font-inter);
+  --font-heading: var(--font-manrope);
 }
 
 /* Base global */

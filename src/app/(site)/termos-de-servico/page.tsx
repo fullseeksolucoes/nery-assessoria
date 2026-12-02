@@ -4,12 +4,19 @@ export const metadata: Metadata = {
   title: "Termos de Serviço",
   description:
     "Conheça os termos e condições para utilização dos serviços e do site da Nery Assessoria.",
+  alternates: { canonical: "/termos-de-servico" },
+  openGraph: {
+    type: "website",
+    url: "/termos-de-servico",
+    title: "Termos de Serviço | Nery Assessoria Marketing",
+    description: "Conheça os termos e condições para utilização dos serviços e do site da Nery Assessoria.",
+  },
 };
 
 export default function TermsOfServicePage() {
   return (
-    <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-      <h1 className="font-display font-bold text-3xl md:text-4xl text-accent mb-8">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <h1 className="font-manrope font-bold text-3xl md:text-4xl text-accent mb-8">
         Termos de Serviço
       </h1>
 
@@ -72,6 +79,6 @@ export default function TermsOfServicePage() {
           <strong>contato@neryassessoria.com.br</strong>.
         </p>
       </div>
-    </main>
+    </div>
   );
 }

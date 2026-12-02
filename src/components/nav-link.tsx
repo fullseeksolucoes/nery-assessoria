@@ -1,19 +1,22 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 interface NavLinkProps {
   href: string;
   children: React.ReactNode;
-  role?: string;
-  "aria-current"?: "page" | "step" | "location" | "date" | "time" | "true" | "false";
 }
 
-export default function NavLink({ href, children, role, ...props }: NavLinkProps) {
+export default function NavLink({ href, children }: NavLinkProps) {
+  const pathname = usePathname();
+  const isCurrent = pathname === href;
+
   return (
     <Link
       href={href}
-      className="text-sm font-medium text-gray-600 hover:text-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm"
-      role={role}
-      {...props}
+      aria-current={isCurrent ? "page" : undefined}
+      className="text-sm font-medium text-gray-600 hover:text-accent aria-[current=page]:text-accent aria-[current=page]:font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm"
     >
       {children}
     </Link>

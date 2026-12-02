@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ObrigadoPage() {
   return (
-    <main className="min-h-[80vh] flex items-center justify-center px-4">
+    <div className="min-h-[80vh] flex items-center justify-center px-4">
       <div className="max-w-xl w-full text-center">
         <div className="flex justify-center mb-6">
           <div className="h-16 w-16 rounded-full bg-green-100 flex items-center justify-center">
@@ -47,6 +47,6 @@ export default function ObrigadoPage() {
           </a>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

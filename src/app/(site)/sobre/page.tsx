@@ -9,16 +9,23 @@ export const metadata: Metadata = {
   title: "Sobre a Nery Assessoria",
   description:
     "Conheça a Nery Assessoria e nossa forma estratégica de ajudar empresas a crescerem no Instagram com consistência e responsabilidade.",
+  alternates: { canonical: "/sobre" },
+  openGraph: {
+    type: "website",
+    url: "/sobre",
+    title: "Sobre a Nery Assessoria | Nery Assessoria Marketing",
+    description: "Conheça a Nery Assessoria e nossa forma estratégica de ajudar empresas a crescerem no Instagram com consistência e responsabilidade.",
+  },
 };
 
 export default function AboutPage() {
   return (
-    <main>
+    <div>
       <AboutHero />
       <OurStory />
       <BeliefsSection />
       <MethodSection />
       <ConversionSection />
-    </main>
+    </div>
   );
 }

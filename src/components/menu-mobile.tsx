@@ -5,9 +5,11 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import Button from "./button";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   const closeMenu = () => setOpen(false);
 
@@ -19,7 +21,7 @@ export function MobileMenu() {
           className="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
           aria-label="Abrir menu de navegação"
           aria-expanded={open}
-          aria-controls="mobile-menu"
+         
         >
           <Bars3Icon className="h-7 w-7 text-primary" aria-hidden="true" />
         </button>
@@ -58,36 +60,41 @@ export function MobileMenu() {
             aria-label="Navegação mobile"
           >
             <Link
-              className="font-medium text-primary hover:text-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm"
+              className="font-medium text-primary hover:text-accent aria-[current=page]:text-accent aria-[current=page]:font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm"
               href="/"
+              aria-current={pathname === "/" ? "page" : undefined}
               onClick={closeMenu}
             >
               Home
             </Link>
             <Link
-              className="font-medium text-primary hover:text-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm"
+              className="font-medium text-primary hover:text-accent aria-[current=page]:text-accent aria-[current=page]:font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm"
               href="/servicos"
+              aria-current={pathname === "/servicos" ? "page" : undefined}
               onClick={closeMenu}
             >
               Serviços
             </Link>
             <Link
-              className="font-medium text-primary hover:text-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm"
+              className="font-medium text-primary hover:text-accent aria-[current=page]:text-accent aria-[current=page]:font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm"
               href="/sobre"
+              aria-current={pathname === "/sobre" ? "page" : undefined}
               onClick={closeMenu}
             >
               Sobre
             </Link>
             <Link
-              className="font-medium text-primary hover:text-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm"
+              className="font-medium text-primary hover:text-accent aria-[current=page]:text-accent aria-[current=page]:font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm"
               href="/contato"
+              aria-current={pathname === "/contato" ? "page" : undefined}
               onClick={closeMenu}
             >
               Contato
             </Link>
             <Link
-              className="font-medium text-primary hover:text-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm"
+              className="font-medium text-primary hover:text-accent aria-[current=page]:text-accent aria-[current=page]:font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm"
               href="/depoimentos"
+              aria-current={pathname === "/depoimentos" ? "page" : undefined}
               onClick={closeMenu}
             >
               Depoimentos
